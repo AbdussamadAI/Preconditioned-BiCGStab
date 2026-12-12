@@ -2,7 +2,7 @@
 
 Code, job scripts and measured data for the paper
 
-> A. Ali and A. Ali, *Preconditioned BiCGStab on Multi-GPU Systems with Graph-Resident Execution Using CUDA Graphs*, King Fahd University of Petroleum and Minerals, 2026. Manuscript: [`paper/final_report.pdf`](paper/final_report.pdf).
+> A. Ali and A. Ali, *Preconditioned BiCGStab on Multi-GPU Systems with Graph-Resident Execution Using CUDA Graphs*, King Fahd University of Petroleum and Minerals, 2026. Manuscript: [`paper/final_report.pdf`](paper/final_report.pdf). Slides: [`presentation/`](presentation/).
 
 The work starts from the GPU BiCGStab study of Khan [1] and its public code ([Research-Resources/bicgstab](https://github.com/Research-Resources/bicgstab), included here as the submodule `bicgstab/`, pinned to commit `b3b3d56`). We reproduce that study on its own hardware and then extend it in the three directions it lists as future work: CUDA Graphs, multiple GPUs and preconditioning.
 
@@ -36,6 +36,7 @@ results/
   plots/               all figures (fig3 ... fig24)
   *_tables.md          summary tables derived from raw/
 paper/                 LaTeX source, figures and PDF of the manuscript
+presentation/          slides of the final presentation (.pptx)
 docs/                  detailed per-phase reports, experiment plans and a walkthrough notebook
 bicgstab/              upstream code of [1] (git submodule, unmodified)
 ```
