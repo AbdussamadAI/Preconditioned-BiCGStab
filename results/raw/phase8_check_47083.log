@@ -1,0 +1,38 @@
+built bin/bicgstab_mgpu
+== G0 الخميس 26 نوفمبر 2026 +03 14:10:22
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== C1 الخميس 26 نوفمبر 2026 +03 14:10:56
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+== C2 الخميس 26 نوفمبر 2026 +03 14:12:47
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=120: type0=120  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=120: type0=120  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== C3 الخميس 26 نوفمبر 2026 +03 14:16:00
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+== C4 الخميس 26 نوفمبر 2026 +03 14:17:04
+[ilu0] nloc=64000000 chunk=3907 chunks=16381 groups=256 x 64
+[while K=1] body nodes=20: type0=20  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=1] body nodes=20: type0=20  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+done الخميس 26 نوفمبر 2026 +03 14:17:46

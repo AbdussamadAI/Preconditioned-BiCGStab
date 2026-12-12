@@ -1,0 +1,72 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds,patterns}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  k/.style={draw,rounded corners=1.5pt,text width=4.95cm,minimum height=.52cm,align=left,inner sep=2.5pt},
+  kvec/.style={k,draw=blue!60!black,fill=blue!15},
+  kspmv/.style={k,draw=orange!70!black,fill=orange!25},
+  kred/.style={k,draw=green!45!black,fill=green!20},
+  flow/.style={-{Stealth[length=4pt]},gray!60!black},
+  halo/.style={{Stealth[length=5pt]}-{Stealth[length=5pt]},red!70!black,line width=.8pt},
+  ar/.style={{Stealth[length=5pt]}-{Stealth[length=5pt]},violet!80!black,line width=.8pt,densely dashed},
+  note/.style={font=\sffamily\scriptsize,align=center,fill=white,inner sep=1.5pt,text width=4.5cm},
+  host/.style={draw=gray!70,fill=gray!10,rounded corners=2pt,align=center,minimum width=4.6cm,minimum height=.75cm}]
+
+% ---------------- kernel chains (one per GPU)
+\foreach \g/\x in {0/0,1/10.7} {
+  \node[kvec]  (P\g)  at (\x,0)     {\textbf{P}\;\; $p\gets r+\beta(p-\omega v)$ \hfill {\scriptsize l.\,5}};
+  \node[kspmv] (V\g)  at (\x,-.85)  {\textbf{V}\;\; $v\mathrel{+}=Ap$;\; part.\ $(\hat r_0,v)$ \hfill {\scriptsize l.\,7--8}};
+  \node[kred]  (RA\g) at (\x,-1.7)  {\textbf{RA}\;\; $\alpha\gets\rho/(\hat r_0,v)$ \hfill {\scriptsize l.\,8}};
+  \node[kvec]  (S\g)  at (\x,-2.55) {\textbf{S}\;\; $s\gets r-\alpha v$ \hfill {\scriptsize l.\,9}};
+  \node[kspmv] (T\g)  at (\x,-3.4)  {\textbf{T}\;\; $t\mathrel{+}=As$;\; part.\ $(t,s),(t,t)$ \hfill {\scriptsize l.\,11--12}};
+  \node[kred]  (RO\g) at (\x,-4.25) {\textbf{RO}\;\; $\omega\gets(t,s)/(t,t)$ \hfill {\scriptsize l.\,12}};
+  \node[kvec]  (X\g)  at (\x,-5.1)  {\textbf{X}\;\; $x,r$;\; part.\ $\rho,\|r\|^2,\|x\|^2$ \hfill {\scriptsize l.\,13--14}};
+  \node[kred]  (RC\g) at (\x,-5.95) {\textbf{RC}\;\; stop test; $\beta,\rho$; set cond. \hfill {\scriptsize l.\,15, 3--4}};
+  \foreach \a/\b in {P/V,V/RA,RA/S,S/T,T/RO,RO/X,X/RC} \draw[flow] (\a\g) -- (\b\g);
+}
+
+% ---------------- WHILE graph boxes and loop-back arrows
+\begin{scope}[on background layer]
+\node[draw=violet!80!black,densely dashed,rounded corners=4pt,fill=violet!4,inner sep=7pt,
+      fit=(P0)(RC0),label={[font=\sffamily\scriptsize\bfseries,violet!80!black]above:GPU\,0: one CUDA Graph (WHILE node)}] (W0) {};
+\node[draw=violet!80!black,densely dashed,rounded corners=4pt,fill=violet!4,inner sep=7pt,
+      fit=(P1)(RC1),label={[font=\sffamily\scriptsize\bfseries,violet!80!black]above:GPU\,1: one CUDA Graph (WHILE node)}] (W1) {};
+\end{scope}
+\draw[flow,violet!80!black,line width=.7pt,rounded corners=4pt] (RC0.west) -- ++(-.45,0) |- node[pos=.25,left,note,fill=none,text width=1.3cm]{repeat while\\cond $=1$} (P0.west);
+\draw[flow,violet!80!black,line width=.7pt,rounded corners=4pt] (RC1.east) -- ++(.45,0) |- node[pos=.25,right,note,fill=none,text width=1.3cm]{repeat while\\cond $=1$} (P1.east);
+
+% ---------------- host threads
+\node[host,above=.75cm of W0.north] (H0) {host thread 0\\[-1pt]{\scriptsize builds graph once, launches it once}};
+\node[host,above=.75cm of W1.north] (H1) {host thread 1\\[-1pt]{\scriptsize builds graph once, launches it once}};
+\draw[flow,line width=.7pt] (H0) -- node[note,right,text width=,fill=none]{\texttt{cudaGraphLaunch}, once per solve} ($(W0.north)+(0,.32)$);
+\draw[flow,line width=.7pt] (H1) -- node[note,left,text width=,fill=none]{\texttt{cudaGraphLaunch}, once per solve} ($(W1.north)+(0,.32)$);
+
+% ---------------- communication between the GPUs (P2P over NVLink)
+\draw[halo] (P0.east) -- node[note,above=1pt]{\textbf{halo}: P stores its 3 boundary values of $p$ in the neighbour's ghost cells, then sets a flag} (P1.west);
+\draw[halo,dotted] (V0.east) -- node[note]{V waits for the flag before its SpMV} (V1.west);
+\draw[halo] (S0.east) -- node[note,above=1pt]{\textbf{halo}: S does the same for $s$; T waits for the flag} (S1.west);
+\draw[ar] (RA0.east) -- node[note]{\textbf{all-reduce}: partial sum of $(\hat r_0,v)$} (RA1.west);
+\draw[ar] (RO0.east) -- node[note]{\textbf{all-reduce}: partial sums of $(t,s)$, $(t,t)$} (RO1.west);
+\draw[ar] (RC0.east) -- node[note]{\textbf{all-reduce}: partials of $\rho$, $\|r\|^2$, $\|x\|^2$; both GPUs sum in rank order} (RC1.west);
+
+% ---------------- NVLink label
+\node[note,font=\sffamily\scriptsize\itshape,text=gray!30!black,text width=7.5cm,fill=none] at ($(RC0.east)!.5!(RC1.west)+(0,-.85)$) {all communication: direct GPU-to-GPU stores over NVLink (P2P), issued by the kernels themselves, with no host involvement};
+
+% ---------------- data partition
+\def\yb{-7.95}
+\def\W{3.6}
+\draw[fill=blue!8] (-2.0,\yb-.18) rectangle (1.55,\yb+.18);
+\draw[pattern=north east lines,pattern color=red!60] (1.55,\yb-.18) rectangle (1.95,\yb+.18);
+\node[font=\sffamily\scriptsize] at (-.2,\yb) {rows $0 \dots N/2-1$ (owned)};
+\node[font=\sffamily\scriptsize,red!60!black,anchor=north] at (1.75,\yb-.2) {3 ghost};
+\draw[pattern=north east lines,pattern color=red!60] (8.75,\yb-.18) rectangle (9.15,\yb+.18);
+\draw[fill=blue!8] (9.15,\yb-.18) rectangle (12.65,\yb+.18);
+\node[font=\sffamily\scriptsize] at (10.9,\yb) {rows $N/2 \dots N-1$ (owned)};
+\node[font=\sffamily\scriptsize,red!60!black,anchor=north] at (8.95,\yb-.2) {3 ghost};
+\node[font=\sffamily\scriptsize,anchor=east] at (-2.1,\yb) {vectors $p$, $s$:};
+\node[note,text width=5.6cm,fill=none] at (5.35,\yb-.55) {hepta-diagonal $A$ (offsets $-3..{+}3$): each GPU's SpMV needs the 3 neighbouring entries};
+\draw[red!60,-{Stealth[length=4pt]}] (1.55,\yb+.25) to[bend left=12] node[note,above,fill=none]{} (8.95,\yb+.25);
+\draw[red!60,-{Stealth[length=4pt]}] (9.15,\yb+.25) to[bend right=12] (1.75,\yb+.25);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,174 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{patterns}
+\begin{document}
+\begin{tikzpicture}[x=1.45cm,y=1cm,font=\sffamily\footnotesize,
+ kvec/.style={draw=blue!60!black,fill=blue!18},
+ kspmv/.style={draw=orange!70!black,fill=orange!30},
+ kred/.style={draw=green!45!black,fill=green!25},
+ kl/.style={font=\sffamily\tiny},
+ wt/.style={draw=gray!70,pattern=north east lines,pattern color=gray!70},
+ idle/.style={red!70!black,line width=1.2pt,dash pattern=on 1.5pt off 1pt},
+ gbox/.style={draw=violet!80!black,densely dashed,line width=.7pt},
+ ann/.style={font=\sffamily\scriptsize,inner sep=1pt},
+ lane/.style={font=\sffamily\scriptsize,gray!60!black},
+ rowt/.style={align=right,font=\sffamily\footnotesize},
+ axis/.style={gray!50}]
+\node[rowt,anchor=east] at (-.55,-0.270) {\textbf{host}\\[-1pt]{\scriptsize 3 host waits / iteration}};
+\node[lane,anchor=east] at (-.02,-0.0) {CPU};
+\node[lane,anchor=east] at (-.02,-0.55) {GPU};
+\draw[axis] (0,-0.79) -- (10.6,-0.79);
+\fill[black!75] (0.000,-0.130) rectangle (0.100,0.130);
+\draw[idle] (0.000,-0.55) -- (0.100,-0.55);
+\draw[kvec] (0.100,-0.730) rectangle (0.650,-0.370) node[midway,kl]{P};
+\fill[black!75] (0.100,-0.130) rectangle (0.200,0.130);
+\draw[kspmv] (0.650,-0.730) rectangle (1.400,-0.370) node[midway,kl]{V};
+\fill[black!75] (0.200,-0.130) rectangle (0.300,0.130);
+\draw[kred] (1.400,-0.730) rectangle (1.720,-0.370) node[midway,kl]{RA};
+\draw[wt] (0.300,-0.130) rectangle (1.720,0.130);
+\fill[black!75] (2.020,-0.130) rectangle (2.120,0.130);
+\draw[idle] (1.720,-0.55) -- (2.120,-0.55);
+\draw[kvec] (2.120,-0.730) rectangle (2.670,-0.370) node[midway,kl]{S};
+\fill[black!75] (2.120,-0.130) rectangle (2.220,0.130);
+\draw[kspmv] (2.670,-0.730) rectangle (3.420,-0.370) node[midway,kl]{T};
+\fill[black!75] (2.220,-0.130) rectangle (2.320,0.130);
+\draw[kred] (3.420,-0.730) rectangle (3.740,-0.370) node[midway,kl]{RO};
+\draw[wt] (2.320,-0.130) rectangle (3.740,0.130);
+\fill[black!75] (4.040,-0.130) rectangle (4.140,0.130);
+\draw[idle] (3.740,-0.55) -- (4.140,-0.55);
+\draw[kvec] (4.140,-0.730) rectangle (4.790,-0.370) node[midway,kl]{X};
+\fill[black!75] (4.140,-0.130) rectangle (4.240,0.130);
+\draw[kred] (4.790,-0.730) rectangle (5.110,-0.370) node[midway,kl]{RC};
+\draw[wt] (4.240,-0.130) rectangle (5.110,0.130);
+\fill[black!75] (5.410,-0.130) rectangle (5.510,0.130);
+\draw[idle] (5.110,-0.55) -- (5.510,-0.55);
+\draw[kvec] (5.510,-0.730) rectangle (6.060,-0.370) node[midway,kl]{P};
+\fill[black!75] (5.510,-0.130) rectangle (5.610,0.130);
+\draw[kspmv] (6.060,-0.730) rectangle (6.810,-0.370) node[midway,kl]{V};
+\fill[black!75] (5.610,-0.130) rectangle (5.710,0.130);
+\draw[kred] (6.810,-0.730) rectangle (7.130,-0.370) node[midway,kl]{RA};
+\draw[wt] (5.710,-0.130) rectangle (7.130,0.130);
+\fill[black!75] (7.430,-0.130) rectangle (7.530,0.130);
+\draw[idle] (7.130,-0.55) -- (7.530,-0.55);
+\draw[kvec] (7.530,-0.730) rectangle (8.080,-0.370) node[midway,kl]{S};
+\fill[black!75] (7.530,-0.130) rectangle (7.630,0.130);
+\draw[kspmv] (8.080,-0.730) rectangle (8.830,-0.370) node[midway,kl]{T};
+\fill[black!75] (7.630,-0.130) rectangle (7.730,0.130);
+\draw[kred] (8.830,-0.730) rectangle (9.150,-0.370) node[midway,kl]{RO};
+\draw[wt] (7.730,-0.130) rectangle (9.150,0.130);
+\fill[black!75] (9.450,-0.130) rectangle (9.550,0.130);
+\draw[idle] (9.150,-0.55) -- (9.550,-0.55);
+\draw[kvec] (9.550,-0.730) rectangle (10.200,-0.370) node[midway,kl]{X};
+\fill[black!75] (9.550,-0.130) rectangle (9.650,0.130);
+\draw[kred] (10.200,-0.730) rectangle (10.520,-0.370) node[midway,kl]{RC};
+\draw[wt] (9.650,-0.130) rectangle (10.520,0.130);
+\node[rowt,anchor=east] at (-.55,-2.070) {\textbf{stream:1}\\[-1pt]{\scriptsize 1 host wait / iteration}};
+\node[lane,anchor=east] at (-.02,-1.8) {CPU};
+\node[lane,anchor=east] at (-.02,-2.35) {GPU};
+\draw[axis] (0,-2.59) -- (10.6,-2.59);
+\fill[black!75] (0.000,-1.930) rectangle (0.100,-1.670);
+\draw[idle] (0.000,-2.35) -- (0.100,-2.35);
+\draw[kvec] (0.100,-2.530) rectangle (0.650,-2.170) node[midway,kl]{P};
+\fill[black!75] (0.100,-1.930) rectangle (0.200,-1.670);
+\draw[kspmv] (0.650,-2.530) rectangle (1.400,-2.170) node[midway,kl]{V};
+\fill[black!75] (0.200,-1.930) rectangle (0.300,-1.670);
+\draw[kred] (1.400,-2.530) rectangle (1.720,-2.170) node[midway,kl]{RA};
+\fill[black!75] (0.300,-1.930) rectangle (0.400,-1.670);
+\draw[kvec] (1.720,-2.530) rectangle (2.270,-2.170) node[midway,kl]{S};
+\fill[black!75] (0.400,-1.930) rectangle (0.500,-1.670);
+\draw[kspmv] (2.270,-2.530) rectangle (3.020,-2.170) node[midway,kl]{T};
+\fill[black!75] (0.500,-1.930) rectangle (0.600,-1.670);
+\draw[kred] (3.020,-2.530) rectangle (3.340,-2.170) node[midway,kl]{RO};
+\fill[black!75] (0.600,-1.930) rectangle (0.700,-1.670);
+\draw[kvec] (3.340,-2.530) rectangle (3.990,-2.170) node[midway,kl]{X};
+\fill[black!75] (0.700,-1.930) rectangle (0.800,-1.670);
+\draw[kred] (3.990,-2.530) rectangle (4.310,-2.170) node[midway,kl]{RC};
+\draw[wt] (0.800,-1.930) rectangle (4.310,-1.670);
+\fill[black!75] (4.610,-1.930) rectangle (4.710,-1.670);
+\draw[idle] (4.310,-2.35) -- (4.710,-2.35);
+\draw[kvec] (4.710,-2.530) rectangle (5.260,-2.170) node[midway,kl]{P};
+\fill[black!75] (4.710,-1.930) rectangle (4.810,-1.670);
+\draw[kspmv] (5.260,-2.530) rectangle (6.010,-2.170) node[midway,kl]{V};
+\fill[black!75] (4.810,-1.930) rectangle (4.910,-1.670);
+\draw[kred] (6.010,-2.530) rectangle (6.330,-2.170) node[midway,kl]{RA};
+\fill[black!75] (4.910,-1.930) rectangle (5.010,-1.670);
+\draw[kvec] (6.330,-2.530) rectangle (6.880,-2.170) node[midway,kl]{S};
+\fill[black!75] (5.010,-1.930) rectangle (5.110,-1.670);
+\draw[kspmv] (6.880,-2.530) rectangle (7.630,-2.170) node[midway,kl]{T};
+\fill[black!75] (5.110,-1.930) rectangle (5.210,-1.670);
+\draw[kred] (7.630,-2.530) rectangle (7.950,-2.170) node[midway,kl]{RO};
+\fill[black!75] (5.210,-1.930) rectangle (5.310,-1.670);
+\draw[kvec] (7.950,-2.530) rectangle (8.600,-2.170) node[midway,kl]{X};
+\fill[black!75] (5.310,-1.930) rectangle (5.410,-1.670);
+\draw[kred] (8.600,-2.530) rectangle (8.920,-2.170) node[midway,kl]{RC};
+\draw[wt] (5.410,-1.930) rectangle (8.920,-1.670);
+\fill[black!75] (9.220,-1.930) rectangle (9.320,-1.670);
+\draw[idle] (8.920,-2.35) -- (9.320,-2.35);
+\draw[kvec] (9.320,-2.530) rectangle (9.870,-2.170) node[midway,kl]{P};
+\fill[black!75] (9.320,-1.930) rectangle (9.420,-1.670);
+\node[rowt,anchor=east] at (-.55,-3.870) {\textbf{graph:$K$}\\[-1pt]{\scriptsize 1 launch + 1 wait / $K$ it.}};
+\node[lane,anchor=east] at (-.02,-3.6) {CPU};
+\node[lane,anchor=east] at (-.02,-4.15) {GPU};
+\draw[axis] (0,-4.390000000000001) -- (10.6,-4.390000000000001);
+\fill[black!75] (0.000,-3.730) rectangle (0.220,-3.470);
+\node[ann,above] at (0.110,-3.480) {launch graph ($K$ it.)};
+\draw[idle] (0.000,-4.15) -- (0.300,-4.15);
+\draw[kvec] (0.300,-4.330) rectangle (0.850,-3.970) node[midway,kl]{P};
+\draw[kspmv] (0.850,-4.330) rectangle (1.600,-3.970) node[midway,kl]{V};
+\draw[kred] (1.600,-4.330) rectangle (1.920,-3.970) node[midway,kl]{RA};
+\draw[kvec] (1.920,-4.330) rectangle (2.470,-3.970) node[midway,kl]{S};
+\draw[kspmv] (2.470,-4.330) rectangle (3.220,-3.970) node[midway,kl]{T};
+\draw[kred] (3.220,-4.330) rectangle (3.540,-3.970) node[midway,kl]{RO};
+\draw[kvec] (3.540,-4.330) rectangle (4.190,-3.970) node[midway,kl]{X};
+\draw[kred] (4.190,-4.330) rectangle (4.510,-3.970) node[midway,kl]{RC};
+\draw[kvec] (4.510,-4.330) rectangle (5.060,-3.970) node[midway,kl]{P};
+\draw[kspmv] (5.060,-4.330) rectangle (5.810,-3.970) node[midway,kl]{V};
+\draw[kred] (5.810,-4.330) rectangle (6.130,-3.970) node[midway,kl]{RA};
+\draw[kvec] (6.130,-4.330) rectangle (6.680,-3.970) node[midway,kl]{S};
+\draw[kspmv] (6.680,-4.330) rectangle (7.430,-3.970) node[midway,kl]{T};
+\draw[kred] (7.430,-4.330) rectangle (7.750,-3.970) node[midway,kl]{RO};
+\draw[kvec] (7.750,-4.330) rectangle (8.400,-3.970) node[midway,kl]{X};
+\draw[kred] (8.400,-4.330) rectangle (8.720,-3.970) node[midway,kl]{RC};
+\draw[gbox] (0.260,-4.420) rectangle (8.760,-3.880);
+\draw[wt] (0.220,-3.730) rectangle (8.720,-3.470);
+\fill[black!75] (9.020,-3.730) rectangle (9.240,-3.470);
+\node[ann,above] at (9.130,-3.480) {next graph};
+\draw[idle] (8.720,-4.15) -- (9.320,-4.15);
+\draw[kvec] (9.320,-4.330) rectangle (9.870,-3.970) node[midway,kl]{P};
+\node[rowt,anchor=east] at (-.55,-5.670) {\textbf{while:$K$}\\[-1pt]{\scriptsize 1 launch / solve}};
+\node[lane,anchor=east] at (-.02,-5.4) {CPU};
+\node[lane,anchor=east] at (-.02,-5.95) {GPU};
+\draw[axis] (0,-6.19) -- (10.6,-6.19);
+\fill[black!75] (0.000,-5.530) rectangle (0.220,-5.270);
+\node[ann,above] at (0.110,-5.280) {one launch for the whole solve};
+\draw[idle] (0.000,-5.95) -- (0.300,-5.95);
+\draw[kvec] (0.300,-6.130) rectangle (0.850,-5.770) node[midway,kl]{P};
+\draw[kspmv] (0.850,-6.130) rectangle (1.600,-5.770) node[midway,kl]{V};
+\draw[kred] (1.600,-6.130) rectangle (1.920,-5.770) node[midway,kl]{RA};
+\draw[kvec] (1.920,-6.130) rectangle (2.470,-5.770) node[midway,kl]{S};
+\draw[kspmv] (2.470,-6.130) rectangle (3.220,-5.770) node[midway,kl]{T};
+\draw[kred] (3.220,-6.130) rectangle (3.540,-5.770) node[midway,kl]{RO};
+\draw[kvec] (3.540,-6.130) rectangle (4.190,-5.770) node[midway,kl]{X};
+\draw[kred] (4.190,-6.130) rectangle (4.510,-5.770) node[midway,kl]{RC};
+\draw[kvec] (4.510,-6.130) rectangle (5.060,-5.770) node[midway,kl]{P};
+\draw[kspmv] (5.060,-6.130) rectangle (5.810,-5.770) node[midway,kl]{V};
+\draw[kred] (5.810,-6.130) rectangle (6.130,-5.770) node[midway,kl]{RA};
+\draw[kvec] (6.130,-6.130) rectangle (6.680,-5.770) node[midway,kl]{S};
+\draw[kspmv] (6.680,-6.130) rectangle (7.430,-5.770) node[midway,kl]{T};
+\draw[kred] (7.430,-6.130) rectangle (7.750,-5.770) node[midway,kl]{RO};
+\draw[kvec] (7.750,-6.130) rectangle (8.400,-5.770) node[midway,kl]{X};
+\draw[kred] (8.400,-6.130) rectangle (8.720,-5.770) node[midway,kl]{RC};
+\draw[kvec] (8.720,-6.130) rectangle (9.270,-5.770) node[midway,kl]{P};
+\draw[kspmv] (9.270,-6.130) rectangle (10.020,-5.770) node[midway,kl]{V};
+\draw[kred] (10.020,-6.130) rectangle (10.340,-5.770) node[midway,kl]{RA};
+\draw[gbox] (0.260,-6.220) -- (10.600,-6.220) (0.260,-6.220) -- (0.260,-5.680) -- (10.600,-5.680);
+\node[ann,anchor=west] at (0.370,-5.4) {CPU free until the GPU clears the WHILE condition};
+\draw[kvec] (0,-6.82) rectangle (0.35,-6.58); \node[ann,anchor=west] at (0.4,-6.7) {vector kernel (P, S, X)};
+\draw[kspmv] (2.55,-6.82) rectangle (2.9,-6.58); \node[ann,anchor=west] at (2.9499999999999997,-6.7) {SpMV + partial sums (V, T)};
+\draw[kred] (5.65,-6.82) rectangle (6.0,-6.58); \node[ann,anchor=west] at (6.050000000000001,-6.7) {reduction / scalar update (RA, RO, RC)};
+\fill[black!75] (9.4,-6.82) rectangle (9.5,-6.58); \node[ann,anchor=west] at (9.55,-6.7) {launch call};
+\draw[wt] (10.9,-6.82) rectangle (11.25,-6.58); \node[ann,anchor=west] at (11.3,-6.7) {host waits};
+\draw[idle] (12.5,-6.7) -- (12.9,-6.7); \node[ann,anchor=west] at (12.95,-6.7) {GPU idle};
+\draw[->,gray!60] (0,-6.19) -- (10.9,-6.19) node[ann,right] {time};
+\end{tikzpicture}
+\end{document}

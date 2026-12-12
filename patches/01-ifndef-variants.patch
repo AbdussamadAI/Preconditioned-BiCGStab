@@ -1,0 +1,20 @@
+--- a/code/bicgstab_clean.cu
++++ b/code/bicgstab_clean.cu
+@@ -7,9 +7,17 @@
+ #include <nvToolsExt.h>
+ #include <sys/time.h>
+ 
++// repro patch 01: same defaults as upstream; opt out with -DDISABLE_PREFETCHING,
++// -DDISABLE_CUDA_STREAMS (GPU w/o streams) or -DWITH_SEQUENTIAL (also run CPU + check)
++#ifndef DISABLE_PREFETCHING
+ #define PREFETCHING
++#endif
++#ifndef DISABLE_CUDA_STREAMS
+ #define CUDA_STREAMS
++#endif
++#ifndef WITH_SEQUENTIAL
+ #define NO_SEQUENTIAL
++#endif
+ 
+ #define ITER 10
+ #define MAX_ITER 1000

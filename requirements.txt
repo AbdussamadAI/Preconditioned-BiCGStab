@@ -1,0 +1,5 @@
+# Python >= 3.9; used by scripts/plot*.py, scripts/check_p8.py, scripts/nsys_overlap.py, scripts/p8_proto/
+numpy
+scipy
+pandas
+matplotlib

@@ -1,0 +1,329 @@
+built bin/bicgstab_mgpu
+== F1 solves, rule R السبت 28 نوفمبر 2026 +03 12:50:52
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=64000000 chunk=3907 chunks=16381 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== F2 fixed iterations, all modes السبت 28 نوفمبر 2026 +03 14:08:13
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=64000000 chunk=3907 chunks=16381 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=180: type0=180  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=100: type0=100  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== F3 apply-only السبت 28 نوفمبر 2026 +03 15:37:53
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[ilu0] nloc=64000000 chunk=3907 chunks=16381 groups=256 x 64
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+== F4 2-GPU communication split السبت 28 نوفمبر 2026 +03 16:33:57
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=140: type0=140  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=260: type0=260  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=200: type0=200  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== F5 accumulating SpMV (paper's variant), rule P السبت 28 نوفمبر 2026 +03 16:57:37
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+== F6 nsys السبت 28 نوفمبر 2026 +03 16:58:23
+results/raw/p8:
+total 512
+drwxr-xr-x  3 slurm_g202215160 grp_ayazkhan   4096 نوفمبر 28 16:57 .
+drwxr-xr-x 15 slurm_g202215160 grp_ayazkhan   4096 نوفمبر 28 12:50 ..
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  63853 نوفمبر 28 14:08 f1_solve.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 269923 نوفمبر 28 15:37 f2_fixed.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  94039 نوفمبر 28 16:33 f3_apply.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  51745 نوفمبر 28 16:57 f4_split.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan   3947 نوفمبر 28 16:58 f5_accum.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan   1029 نوفمبر 28 12:50 gpus.txt
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan   1855 نوفمبر 28 14:08 nccl_stderr.txt
+drwxr-xr-x  2 slurm_g202215160 grp_ayazkhan   4096 نوفمبر 28 16:59 nsys
+
+results/raw/p8/nsys:
+total 23148
+drwxr-xr-x 2 slurm_g202215160 grp_ayazkhan    4096 نوفمبر 28 16:59 .
+drwxr-xr-x 3 slurm_g202215160 grp_ayazkhan    4096 نوفمبر 28 16:57 ..
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  367020 نوفمبر 28 16:58 n1M_ilu0-graphK10_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1740800 نوفمبر 28 16:58 n1M_ilu0-graphK10_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  482493 نوفمبر 28 16:58 n1M_ilu0-graphK10_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 2318336 نوفمبر 28 16:58 n1M_ilu0-graphK10_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  397185 نوفمبر 28 16:58 n1M_ilu0-streamK1_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1765376 نوفمبر 28 16:58 n1M_ilu0-streamK1_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  542770 نوفمبر 28 16:58 n1M_ilu0-streamK1_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 2420736 نوفمبر 28 16:58 n1M_ilu0-streamK1_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  313129 نوفمبر 28 16:58 n1M_jacobi-nf-graphK10_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1191936 نوفمبر 28 16:58 n1M_jacobi-nf-graphK10_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  377974 نوفمبر 28 16:59 n1M_jacobi-nf-graphK10_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1470464 نوفمبر 28 16:59 n1M_jacobi-nf-graphK10_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  333042 نوفمبر 28 16:58 n1M_jacobi-nf-streamK1_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1224704 نوفمبر 28 16:58 n1M_jacobi-nf-streamK1_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  415888 نوفمبر 28 16:59 n1M_jacobi-nf-streamK1_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1523712 نوفمبر 28 16:59 n1M_jacobi-nf-streamK1_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  304516 نوفمبر 28 16:58 n1M_none-graphK10_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1167360 نوفمبر 28 16:58 n1M_none-graphK10_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  358455 نوفمبر 28 16:58 n1M_none-graphK10_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1380352 نوفمبر 28 16:58 n1M_none-graphK10_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  328356 نوفمبر 28 16:58 n1M_none-streamK1_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1220608 نوفمبر 28 16:58 n1M_none-streamK1_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  394339 نوفمبر 28 16:58 n1M_none-streamK1_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1474560 نوفمبر 28 16:58 n1M_none-streamK1_g2.sqlite
+done السبت 28 نوفمبر 2026 +03 16:59:04

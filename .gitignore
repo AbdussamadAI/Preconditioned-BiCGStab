@@ -1,0 +1,9 @@
+bin/
+*.o
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# Nsight traces are large: published as a release asset (see README)
+*.nsys-rep
+*.sqlite
+results/raw/p3_profiles/

@@ -1,0 +1,11 @@
+jrcai16
+2026-10-22T08:47:45+03:00
+### A: managed-memory page faults during the solve (nsys, 1M, no-streams)
+def,orig done
+def,fix done
+seq,orig done
+seq,fix done
+nopf,orig done
+nopf,fix done
+### DONE
+2026-10-22T08:48:16+03:00

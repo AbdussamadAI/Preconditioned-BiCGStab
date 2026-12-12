@@ -1,0 +1,460 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+
+\title{Preconditioned BiCGStab on Multi-GPU Systems with Graph-Resident Execution Using CUDA Graphs}
+
+\author{Abdussamad~Ali and Ahmed~Ali%
+\thanks{The authors are with the Department of Computer Engineering, King Fahd University of Petroleum and Minerals, Dhahran, Saudi Arabia.}%
+\thanks{Code and data: \url{https://github.com/AbdussamadAI/Preconditioned-BiCGStab}.}}
+
+\markboth{}{Ali and Ali: Preconditioned Multi-GPU BiCGStab with CUDA Graphs}
+
+\maketitle
+
+\begin{abstract}
+A recent GPU study of the BiCGStab solver~\cite{khan2026intra} names CUDA Graphs, multiple GPUs and preconditioning as future work. We reproduce the study on identical hardware and extend it in all three directions. Iteration counts and timings reproduce, but the reported 4--17\% gain from CUDA streams does not: it comes from page migration in the baseline measurement. Our solver keeps all scalars on the GPU and can run a whole solve as a single CUDA Graph with a device-side WHILE loop, on one or two GPUs. On the study's matrix (1--64 million unknowns) it reproduces the published iterations in every mode. Graphs save 1.5--2\,\textmu s per kernel launch, which is 2.9\% at 1M unknowns and negligible from 8M; two GPUs give 1.5--1.98$\times$ per iteration, and the best configuration is about 3$\times$ faster than the published code. Adding right preconditioning shows that \emph{the published solver does not solve its test system}: it stops with a relative residual of 1.6--1.8. Jacobi, block-Jacobi, polynomial and ISAI preconditioners fail, whereas ILU(0), exact on this banded matrix, converges in one iteration to residuals of $10^{-13}$--$10^{-11}$. With GPU-parallel triangular solves it beats the published solver from 4M unknowns, including setup.
+\end{abstract}
+
+\begin{IEEEkeywords}
+BiCGStab, CUDA Graphs, multi-GPU, NCCL, preconditioning, ILU(0), sparse linear systems, reproducibility.
+\end{IEEEkeywords}
+
+%======================================================================
+\section{Introduction}
+\IEEEPARstart{M}{any} scientific and engineering simulations reduce to a large sparse linear system $Ax=b$, where $A\in\mathbb{R}^{N\times N}$ is non-symmetric and $N$ reaches millions of unknowns. Direct factorization is usually too costly in time and memory at this scale, so Krylov subspace methods are used instead. Starting from an initial guess $x_0$ with residual $r_0=b-Ax_0$, they build better approximations from the subspace $\mathcal{K}_m(A,r_0)=\mathrm{span}\{r_0,Ar_0,\dots,A^{m-1}r_0\}$, and they access $A$ only through matrix--vector products~\cite{saad2003iterative}. For non-symmetric matrices, the Bi-Conjugate Gradient (Bi-CG) method keeps short recurrences by working with a second, ``shadow'' residual $\hat r_0$, but its convergence is often irregular.
+
+\emph{The BiCGStab algorithm.} The Biconjugate Gradient Stabilized method (BiCGStab) of van der Vorst~\cite{vandervorst1992bicgstab} smooths this convergence while keeping the memory and work per iteration constant. Algorithm~\ref{alg:bicgstab} gives its right-preconditioned form, which is the form used in this paper. Each iteration has two half-steps:
+\begin{itemize}
+\item \emph{Bi-CG step (lines 3--9).} The inner product $\rho_i=(\hat r_0,r_{i-1})$ and the ratio $\beta$ update the search direction $p_i$ (line 5). One SpMV gives $v_i=A\hat p$ (line 7), and the step length $\alpha=\rho_i/(\hat r_0,v_i)$ makes the new residual orthogonal to the shadow residual. The intermediate residual is $s=r_{i-1}-\alpha v_i$ (line 9).
+\item \emph{Stabilizing step (lines 10--14).} A second SpMV gives $t=A\hat s$ (line 11). The scalar $\omega_i=(t,s)/(t,t)$ (line 12) minimizes $\|s-\omega t\|_2$, a one-dimensional minimal-residual step from $s$ that removes the erratic behavior of Bi-CG. The solution and residual are then updated (lines 13--14).
+\end{itemize}
+The preconditioner $M\approx A$ is applied through $M^{-1}$ in lines 6 and 10. The method solves $AM^{-1}y=b$ and keeps $x=M^{-1}y$, so $r$ is always the residual of the original system. With $M=I$ these lines are copies and the algorithm reduces to plain BiCGStab, the form used in~\cite{khan2026intra}.
+
+\begin{algorithm}[!t]
+\caption{Right-preconditioned BiCGStab}
+\label{alg:bicgstab}
+\begin{algorithmic}[1]
+\Require $A$, $b$, preconditioner $M$, initial guess $x_0$
+\Ensure approximate solution $x$
+\State $r_0\gets b-Ax_0$;\; $\hat r_0\gets r_0$;\; $\rho_0=\alpha=\omega_0=1$;\; $v_0=p_0=0$
+\For{$i=1,2,\dots$}
+  \State $\rho_i\gets(\hat r_0,r_{i-1})$ \hfill\emph{reduction}
+  \State $\beta\gets(\rho_i/\rho_{i-1})\,(\alpha/\omega_{i-1})$
+  \State $p_i\gets r_{i-1}+\beta\,(p_{i-1}-\omega_{i-1}v_{i-1})$
+  \State $\hat p\gets M^{-1}p_i$ \hfill\emph{preconditioner}
+  \State $v_i\gets A\hat p$ \hfill\emph{SpMV}
+  \State $\alpha\gets\rho_i/(\hat r_0,v_i)$ \hfill\emph{reduction}
+  \State $s\gets r_{i-1}-\alpha v_i$
+  \State $\hat s\gets M^{-1}s$ \hfill\emph{preconditioner}
+  \State $t\gets A\hat s$ \hfill\emph{SpMV}
+  \State $\omega_i\gets(t,s)/(t,t)$ \hfill\emph{reduction}
+  \State $x_i\gets x_{i-1}+\alpha\hat p+\omega_i\hat s$
+  \State $r_i\gets s-\omega_i t$
+  \State \textbf{if} stopping test met \textbf{then stop} \hfill\emph{reduction}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\emph{Cost and structure on a GPU.} One iteration consists of two SpMVs, two preconditioner applications, four inner products plus a norm for the stopping test, and four vector updates. On a GPU every one of these operations is memory-bandwidth bound. Three properties of the control flow drive this work. (i) Every inner product is a \emph{global reduction} whose scalar is needed before the next vector operation can start, so the iteration is a chain of short, dependent kernels. (ii) The \emph{same sequence of kernels repeats} in every iteration, and the only data-dependent decision is the stopping test, which makes the iteration a natural candidate for CUDA Graphs. (iii) The \emph{preconditioner} decides how many iterations are needed, but adds work to every iteration. When the rows are split over several GPUs, each SpMV also needs boundary values from the neighboring GPU (a halo exchange), and each reduction becomes an all-reduce across GPUs.
+
+\emph{The paper's variant.} The code of~\cite{khan2026intra} differs from Algorithm~\ref{alg:bicgstab} in three details: $x_0=0$ and $M=I$; the SpMVs in lines 7 and 11 \emph{add} into their output ($v_i\gets v_{i-1}+A\hat p$, $t\gets t+A\hat s$); and the stopping test is $\bigl|\|x_i\|-\|x_{i-1}\|\bigr|<10^{-6}$ (at most 1000 iterations), not a test on the residual. We call this test \emph{rule~P}. We keep the paper's variant wherever results must be compared with the paper (Sections~\ref{sec:repro}--\ref{sec:res-mgpu}), and use the textbook form with a residual test for preconditioning (Section~\ref{sec:prec}), where the variant would make the results meaningless.
+
+\emph{Research question and hypotheses.} Khan~\cite{khan2026intra} accelerated BiCGStab on one GPU by placing independent kernels in separate CUDA streams, reporting up to 30--35$\times$ over one CPU core and a further 10--20\% from streams, and named CUDA Graphs, multi-GPU execution and GPU preconditioners as future work. We ask: \emph{how can preconditioning, CUDA Graphs and multi-GPU execution be combined to minimize the time-to-solution of large-scale BiCGStab?} We test three hypotheses: (H1) fully parallel preconditioners beat ILU(0) in time-to-solution on GPUs; (H2) the benefit of CUDA Graphs grows as the work per GPU shrinks, and is significant for preconditioners with many short kernels; (H3) global reductions, not halo exchange, limit multi-GPU scaling.
+
+\emph{Contributions.}
+\begin{enumerate}
+\item A reproduction of~\cite{khan2026intra} on identical hardware, which confirms its iterations and speedups and traces its streams gain to page migration (Section~\ref{sec:repro}).
+\item A BiCGStab solver with device-resident scalars that runs a whole solve, on one or two GPUs, as a single CUDA Graph with a WHILE node, and the measurement of what graphs and a second GPU are worth (Sections~\ref{sec:design}, \ref{sec:res-graphs}, \ref{sec:res-mgpu}).
+\item Seven graph-capturable preconditioners, including ILU(0) with GPU-parallel triangular solves, evaluated on one and two GPUs in every execution mode (Sections~\ref{sec:prec}, \ref{sec:res-prec}).
+\item The finding that the paper's solver and stopping rule do not solve the paper's test problem, and that ILU(0) does (Section~\ref{sec:res-conv}).
+\end{enumerate}
+
+%======================================================================
+\section{Related Work}
+\label{sec:related}
+\emph{GPU Krylov solvers.} Iterative solvers on GPUs are limited by memory bandwidth, so the SpMV format~\cite{bell2009spmv} and the number of passes over the vectors dominate performance. Anzt et al.~\cite{anzt2014krylov} reduced that traffic by merging the vector operations of Krylov methods into fewer kernels, and Rupp et al.~\cite{rupp2017pipelined} combined kernel fusion with pipelined formulations; kernel fusion as a general CUDA optimization is studied in~\cite{filipovic2015fusion}. Pipelined BiCGStab~\cite{cools2017pipelined} rearranges the recurrences to overlap global reductions with SpMVs. Khan~\cite{khan2026intra} instead ran independent kernels of plain BiCGStab on separate CUDA streams. Libraries such as Ginkgo~\cite{anzt2022ginkgo}, PETSc~\cite{mills2021petsc} and Kokkos Kernels~\cite{rajamanickam2021kokkos} provide portable GPU Krylov solvers and preconditioners; we write the solver directly in CUDA to control every kernel launch and synchronization.
+
+\emph{CUDA Graphs.} CUDA Graphs record a sequence of kernels once and launch it as one unit, removing per-kernel launch overhead~\cite{nvidia2026cudaguide}; conditional nodes (IF and WHILE) let a graph decide on the device whether to run again. Ekelund et al.~\cite{ekelund2025graphs} batch iterations of iterative applications into graphs, and graph construction and scheduling have been automated for deep-learning frameworks~\cite{ghosh2025pygraph} and pipelines~\cite{li2026set}. We use the WHILE node to place the convergence loop itself on the GPU.
+
+\emph{Multi-GPU solvers.} Row-block partitioning with halo exchange and global reductions is the standard way to split Krylov solvers across GPUs~\cite{cevahir2009multigpu}. Since the global reductions synchronize all GPUs, communication-reducing variants such as $s$-step CG target them on GPU clusters~\cite{bernaschi2025sstep}. NCCL provides the collectives and documents their use inside CUDA Graphs~\cite{nvidia2026nccl}; GPU-initiated communication, which lets kernels move data without the host, is surveyed in~\cite{unat2024landscape}. Our P2P variant is of this kind.
+
+\emph{GPU preconditioners.} Preconditioning trades work per iteration for fewer iterations~\cite{benzi2002preconditioning}. Jacobi and polynomial preconditioners are fully parallel. ILU(0) is often much stronger, but its triangular solves are sequential recurrences; on GPUs they are typically level-scheduled~\cite{naumov2011ilu} or solved by synchronization-free algorithms~\cite{su2020capellini}. ParILU~\cite{chow2015parilu} computes the factors by parallel fixed-point sweeps, and ISAI~\cite{anzt2018isai} replaces the triangular solves by sparse approximate inverses, so that each apply is an SpMV. AmgX~\cite{naumov2015amgx} provides GPU algebraic multigrid and preconditioned Krylov methods, and Pennati et al.~\cite{pennati2025alpaka} built a portable preconditioned BiCGStab. Our ILU(0) apply uses neither level scheduling nor approximation: it exploits the band structure to solve each triangular recurrence exactly in parallel chunks.
+
+%======================================================================
+\section{Reproduction of the Baseline Study}
+\label{sec:repro}
+We reproduced~\cite{khan2026intra} with the author's public code on one node that matches the paper's Table~6 (Section~\ref{sec:method}). Table~\ref{tab:repro} summarizes the outcome. Three findings shaped the rest of the project.
+
+\begin{table}[!t]
+\centering
+\caption{Reproduction of~\cite{khan2026intra} on Identical Hardware}
+\label{tab:repro}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.36\columnwidth}L{0.25\columnwidth}L{0.29\columnwidth}@{}}
+\toprule
+Claim & Paper & Ours \\
+\midrule
+Iterations, 1--16M & 172, 197, 223, 291, 325 & identical (needs seed 10) \\
+Sequential CPU time & 4.96--152.9\,s & within $\pm2\%$ \\
+OpenMP speedup & $\approx6\times$ & 5.8--6.3$\times$ \\
+GPU vs.\ one CPU thread & up to 30--35$\times$ & 25--36.5$\times$ \\
+GPU time without streams & 0.202--4.543\,s & 4--7\% lower (page migration) \\
+Gain from CUDA streams & 4.0--16.8\% & $-3.2\%$ to $+0.7\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Random seed.} The published GPU program never calls \texttt{srand}, so it solves a different system (146 iterations at 1M instead of 172). With seed~10 the iteration counts match the paper at every size.
+
+\emph{Streams.} Nsight Systems shows that kernels on different streams overlap for only 1.84\% of kernel time at 1M and 0.26\% at 16M, which bounds any streams gain. A device synchronization follows every SpMV, and five dot products return their results to the host, which serializes the iteration. The matrix and vectors are CUDA managed memory, prefetched once at start-up without a synchronization. When the sequential CPU solver runs first, or prefetching is disabled, the timed GPU solve starts with data on the host: Nsight records about 500 GPU page faults at 1M, and these configurations reproduce the paper's slower no-streams column. With a synchronized prefetch every build has zero faults, the same time, and a streams gain within $\pm1.5\%$. The paper's streams gain is therefore the page-migration cost in its baseline, not kernel concurrency.
+
+\emph{Memory-bound solver.} At 1M, kernels already occupy 87\% of the published solver's time, and 99\% at 16M. Removing every host synchronization cut GPU idle time at 1M from 14.3\% to 3.6\% but saved at most 5\% of solve time. Fusing the vector updates into eight kernels per iteration with an atomic-free SpMV brought the vector kernels to about 91\% of peak bandwidth and made the solver 1.43--1.71$\times$ faster than the published one, with the same iterations and solution. That fused design is the basis of the solver below.
+
+%======================================================================
+\section{Solver Design}
+\label{sec:design}
+The solver keeps $\rho$, $\alpha$, $\omega$, $\beta$, $\|x\|$, the iteration counter and a ``done'' flag in GPU memory. Without a preconditioner, one iteration is eight kernels: three vector kernels, two SpMVs that also compute the partial sums of the following inner products, and three single-block kernels that finish the reductions, update the scalars and apply the stopping test. In terms of Algorithm~\ref{alg:bicgstab}: kernel P computes line~5; V computes line~7 with the partial sums of line~8; RA finishes line~8; S computes line~9; T computes line~11 with the partial sums of line~12; RO finishes line~12; X computes lines~13--14 with the partial sums for the next $\rho$ and the stopping test; and RC evaluates line~15 and lines~3--4 of the next iteration. Every kernel returns immediately once the done flag is set, so iterations launched after convergence change nothing. All sums are computed in a fixed order, so every execution mode gives bit-for-bit the same result on a given number of GPUs.
+
+\emph{Execution modes.} \texttt{host} reproduces the paper's structure: kernels launched one by one, with the host waiting after each of the three reductions. \texttt{stream:K} launches kernels one by one and checks convergence every $K$ iterations. \texttt{graph:K} captures $K$ iterations as one CUDA Graph and launches it once per $K$ iterations~\cite{ekelund2025graphs}. \texttt{while:K} runs the entire solve as one graph launch: a WHILE conditional node~\cite{nvidia2026cudaguide} repeats $K$ iterations until kernel RC clears the loop condition on the GPU with \texttt{cudaGraphSetConditional}. Fig.~\ref{fig:modes} illustrates the four modes.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/modes_timeline.pdf}
+\caption{Schematic CPU and GPU timelines of the four execution modes for the eight-kernel iteration (P, V, RA, S, T, RO, X, RC; see Fig.~\ref{fig:arch}). Host waits and the GPU idle gaps they cause disappear progressively from \texttt{host} to \texttt{while:K}. Widths are illustrative, not measured.}
+\label{fig:modes}
+\end{figure*}
+
+\emph{Two GPUs.} Fig.~\ref{fig:arch} shows the implementation. Each GPU owns a contiguous half of the rows and is driven by its own host thread. Before each SpMV, each GPU needs three boundary values from its neighbor (the halo), and each of the three reductions per iteration needs an all-reduce. In the \emph{P2P} variant, the kernel that produces the boundary values writes them directly into the neighbor's memory over NVLink and sets a flag, and the reduction kernels exchange partial sums the same way and add them in the same order on both GPUs. This needs no extra kernels, so a complete two-GPU solve fits in one WHILE graph. The \emph{NCCL} variant uses \texttt{ncclSend}/\texttt{ncclRecv} and \texttt{ncclAllReduce}~\cite{nvidia2026nccl}. When captured, NCCL inserts event nodes that CUDA~12.4 does not allow inside a WHILE node, so NCCL works with \texttt{graph:K} but not with \texttt{while:K}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/mgpu_impl.pdf}
+\caption{Two-GPU implementation with P2P communication. Each GPU owns half of the rows and runs the eight kernels of one iteration (line numbers refer to Algorithm~\ref{alg:bicgstab}) inside one CUDA Graph whose WHILE node repeats the body until kernel RC, on the GPU, clears the loop condition. Halo exchange: kernels P and S store their three boundary values directly into the neighbour's ghost cells over NVLink and set a flag, which the following SpMV kernel (V or T) waits for. All-reduce: each reduction kernel (RA, RO, RC) writes its partial sums into the other GPU's memory, waits for the other's partials, and adds them in the same order on both GPUs. In the NCCL variant, \texttt{ncclSend}/\texttt{ncclRecv} and \texttt{ncclAllReduce} are inserted between these kernels instead, which prevents the use of the WHILE node. With a preconditioner, its apply kernels are inserted after P and after S.}
+\label{fig:arch}
+\end{figure*}
+
+%======================================================================
+\section{Preconditioning}
+\label{sec:prec}
+\emph{Algorithm.} With a preconditioner, the solver runs Algorithm~\ref{alg:bicgstab} as written. The two applies are inserted after kernels P and S; kernel X uses $\hat p$ and $\hat s$. Two changes from the paper's variant are needed for the results to mean anything. First, the SpMV is the standard $v\gets A\hat p$: with the paper's accumulating product the stored $r$ is no longer $b-Ax$, so neither the residual nor the preconditioner behaves as intended (Section~\ref{sec:res-conv} measures this). Second, the solver stops when $\|r_i\|_2/\|b\|_2<10^{-6}$ (\emph{rule~R}), at most 1000 iterations. The iteration at which rule~P would have stopped is recorded in every run, and every result also reports the true residual $\|b-Ax\|_2/\|b\|_2$, recomputed on the host from the final $x$. With $M=I$ the solver takes the unchanged eight-kernel path, so all earlier results remain reproducible with the same binary.
+
+\begin{table}[!t]
+\centering
+\caption{Preconditioners. Kernels per iteration include the eight of the unpreconditioned iteration.}
+\label{tab:precs}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.19\columnwidth}L{0.45\columnwidth}C{0.12\columnwidth}C{0.11\columnwidth}@{}}
+\toprule
+Name & $M^{-1}$ & Kernels & Extra comm.\ (2 GPUs) \\
+\midrule
+none & $I$ & 8 & -- \\
+Jacobi & $D^{-1}$, $D=\mathrm{diag}(A)$, folded into P and S & 8 & none \\
+Jacobi, sep. & the same, as a separate kernel & 10 & none \\
+block-Jacobi, $m$ sweeps & $\sum_{j=0}^{m}(I-D^{-1}A_\text{loc})^jD^{-1}$ on each GPU's diagonal block $A_\text{loc}$ & $8+2(m{+}1)$ & none \\
+polynomial, degree $d$ & the same Neumann series on the whole $A$ & $8+2(d{+}1)$ & 1 halo per term \\
+ISAI & sparse approximate inverses of the ILU(0) factors, multiplied into one 7-diagonal matrix & 10 & none \\
+ILU(0) & $(LU)^{-1}$, $LU$ = ILU(0) of $A_\text{loc}$, chunked parallel triangular solves & 20 & none \\
+ILU(0), seq. & the same factors, one GPU thread per triangular solve & 12 & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Preconditioners.} Table~\ref{tab:precs} lists the seven preconditioners (and a sequential ILU(0) baseline). They cover the three ``fully parallel'' classes of H1 --- diagonal (Jacobi), polynomial (Neumann series of degree 2, 4, 8, and block-Jacobi sweeps, which use the same series on each GPU's own block and so need no communication) and approximate inverse (ISAI~\cite{anzt2018isai}) --- and ILU(0) as the comparator. On one GPU, $A_\text{loc}=A$, so block-Jacobi sweeps and the polynomial of the same degree are the same operator. Setup (diagonal, factorization, approximate inverses) is done once per matrix on the host and timed separately.
+
+\emph{ILU(0) is exact on this matrix.} The paper's matrix has 7 diagonals (offsets $-3$ to $+3$). The exact LU factors of a banded matrix keep the same bands, so ILU(0), which keeps exactly the matrix's sparsity pattern, drops nothing: $LU=A$. On one GPU the preconditioner is therefore $M=A$, and BiCGStab must finish after one iteration, which is a strong check on the whole implementation. On two GPUs each GPU factors only its own half, so $M$ is the block-diagonal part of $A$ and iterations are needed.
+
+\emph{Parallel triangular solves.} With 3 off-diagonals, each triangular solve is a linear recurrence in which each value depends on the previous three. We split the rows into about 16\,000 chunks. Because the recurrence is linear, the effect of each chunk on the 3-value state passed to the next chunk is a fixed $3\times3$ matrix, computed once at setup. An apply then takes three kernels: (1) every chunk solves independently from a zero start; (2) one thread block combines the chunk results in order to obtain each chunk's true starting state (a scan); (3) every chunk corrects its values. The result agrees with a sequential solve to about $10^{-11}$. Every apply of every preconditioner is an ordinary kernel launch with fixed geometry, so all of them can be captured in \texttt{graph:K} and in the WHILE graph.
+
+%======================================================================
+\section{Methodology and Correctness}
+\label{sec:method}
+\emph{Platform.} All experiments run on one node of the KFUPM cluster that matches the paper's hardware: two RTX~A4500 GPUs (20\,GB, 640\,GB/s each, connected by NVLink), an Intel i9-10900X, and driver 550.90.07. The node's CUDA~12.1 lacks conditional graph nodes, so we installed CUDA~12.4.1 and NCCL~2.21.5 in user space. We use only the paper's test problem: the random hepta-diagonal matrix generated with seed~10, at $N=1,2,4,8,16,32,64$ million unknowns. Each configuration runs one warm-up solve and five timed solves (three at 64M), and we report the median; repeated solves differ by 0.05--0.2\%. Per-iteration costs are measured with a fixed number of iterations.
+
+\emph{Correctness without preconditioning.} In all five modes, on one and two GPUs, and with P2P and NCCL, the solver with the paper's variant converges in exactly the paper's iteration counts: 172, 197, 223, 291, 325, 294 and 318 for 1M--64M. On one GPU, $\|x\|$ is identical in all modes; splitting the sums over two GPUs changes $\|x\|$ by at most $10^{-6}$ (at 16M) and never changes the iteration count.
+
+\emph{Correctness with preconditioning.} A validation job checked the preconditioned solver against two references, with no failures. (i) With $M=I$ and the paper's variant, all 42 configurations of the multi-GPU experiments (1M and 4M; 1 and 2 GPUs; P2P and NCCL; all modes) give the paper's iterations and $\|x\|$. (ii) A NumPy/SciPy prototype regenerates the paper's matrix with an exact copy of glibc's \texttt{rand()} and runs the same algorithm. For every preconditioner, after 2 and 5 iterations on 1 and 2 GPUs (30 runs), the GPU's $\|x\|$ matches the prototype to between $10^{-6}$ and $10^{-11}$; the larger differences occur only where the iteration does not converge, which amplifies rounding (in the prototype itself, a $10^{-15}$ change in $b$ grows to $10^{-7}$ after 5 iterations). With ILU(0) at 1M the GPU's $\|x\|=1\,875\,438.4079$ equals the prototype's direct solve to 11 digits. Every preconditioner gives bit-identical solutions in all execution modes, and every one runs inside the WHILE graph with P2P.
+
+%======================================================================
+\section{Results}
+
+\subsection{CUDA Graphs on One GPU}
+\label{sec:res-graphs}
+Table~\ref{tab:graphs} shows the effect of the execution mode without a preconditioner. Graphs remove a cost that is fixed per iteration: about 23\,\textmu s of CPU time to launch eight kernels, and the GPU's idle time around host waits. Ten iterations per graph and the WHILE graph both save 15--16\,\textmu s per iteration at 1M--2M. Since one iteration takes 0.58\,ms at 1M and 34\,ms at 64M, the saving is 2.9\% at 1M, 1.5\% at 2M, 0.7\% at 4M, and within run-to-run variation from 8M. The paper's \texttt{host} structure costs a further 3\% at 1M. Nsight Systems confirms the mechanism: the GPU is busy 93\% of the time in \texttt{host} mode, 97\% in \texttt{stream:1}, and 99\% with \texttt{graph:10} and the WHILE graph, which needs 3 launch calls for the entire solve (Fig.~\ref{fig:nsys}). Graph construction takes 0.1--1.3\,ms, once per matrix. Varying $K$ at 1M shows a broad optimum at $K\approx10$--20; the WHILE graph is close to it even at $K=1$, so it needs no tuning.
+
+\begin{table}[!t]
+\centering
+\caption{One GPU, No Preconditioner: Time per Iteration (\textmu s) and Gain over \texttt{stream:1}}
+\label{tab:graphs}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & \texttt{host} & \texttt{stream:1} & \texttt{graph:10} & \texttt{while:10} \\
+\midrule
+1M  & 597 ($-3.0\%$) & 579   & 563 ($+2.9\%$) & 563 ($+2.9\%$) \\
+2M  & 1078 ($-1.5\%$) & 1062 & 1046 ($+1.5\%$) & 1046 ($+1.5\%$) \\
+4M  & 2160 ($-0.7\%$) & 2145 & 2130 ($+0.7\%$) & 2135 ($+0.5\%$) \\
+8M  & 4263 & 4254 & 4250 & 4251 \\
+16M & 8507 & 8500 & 8490 & 8493 \\
+32M & 17153 & 17154 & 17150 & 17145 \\
+64M & 34331 & 34397 & 34415 & 34386 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/nsight_graph_2gpu.png}
+\caption{Nsight Systems timeline of \texttt{graph:10} on two GPUs ($N=1$M, P2P, 100 iterations per solve). Rows \emph{CUDA HW}: kernel activity on GPU\,0 and GPU\,1, busy almost continuously; each block of kernels is one graph launch of 10 iterations (80 kernels). Rows \emph{Threads}: the two host threads. The NVTX ranges ``graph'' mark the warm-up solve (40.2\,ms) and the timed solve (39.5\,ms, i.e.\ 395\,\textmu s per iteration). In the \emph{CUDA API} rows, each green bar is one \texttt{cudaGraphLaunch} followed by a \texttt{cudaStreamSynchronize}: 10 launch calls per solve on each thread, instead of 800 kernel launches in the stream modes.}
+\label{fig:nsys}
+\end{figure*}
+
+\subsection{Two GPUs}
+\label{sec:res-mgpu}
+Table~\ref{tab:mgpu} and Fig.~\ref{fig:mgpu} show the two-GPU results without a preconditioner. Each iteration streams the matrix and vectors through GPU memory, so two GPUs with twice the aggregate bandwidth can approach half the time. The speedup per iteration is 1.5$\times$ at 1M, 1.67$\times$ at 2M, 1.9$\times$ at 4M--16M and 1.97--1.98$\times$ at 32M--64M. P2P and NCCL are within a few percent of each other. On a problem twice as large (two GPUs at $2N$ against one GPU at $N$), the efficiency is 0.90 at 1M per GPU and 0.98 from 16M per GPU.
+
+Because each GPU's kernels are half as long, the fixed saving from graphs is a larger share on two GPUs: 4.6\% at 1M (against 2.9\% on one GPU) and 2.7\% at 2M (against 1.5\%). The best configuration is 1.60$\times$ faster than one GPU with \texttt{stream:1} at 1M and 1.92--1.98$\times$ from 4M, nearly all of it from the second GPU. Compared with the published GPU code as we reproduced it, each measured with its own timer, the best configuration is about 3$\times$ faster at every size (62.8\,ms against 188\,ms at 1M, 5.54\,s against 16.9\,s at 64M).
+
+\emph{Where the time goes.} Switching off each kind of communication in turn (Table~\ref{tab:mgpu}, right), communication costs 51--65\,\textmu s per iteration at 1M--8M: 37--51\,\textmu s for the two halo exchanges and 14--17\,\textmu s for the three all-reduces. This is 17\% of the iteration at 1M, 9\% at 2M and under 3\% from 8M. The halo exchange costs more than the all-reduces even though it moves only three values, because it is the first point in each half-iteration where one GPU waits for the other, so it absorbs any difference in their speed.
+
+\begin{table}[!t]
+\centering
+\caption{Two GPUs (P2P, \texttt{while} mode), No Preconditioner: Time per Iteration (\textmu s), Speedup over One GPU, and Communication Cost}
+\label{tab:mgpu}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$N$ & 1 GPU & 2 GPUs & Speedup & Halo & All-reduce \\
+\midrule
+1M  & 563   & 372   & 1.51 & 51 (13.6\%) & 14 (3.8\%) \\
+2M  & 1046  & 625   & 1.67 & 41 (6.5\%) & 17 (2.6\%) \\
+4M  & 2135  & 1110  & 1.92 & 37 (3.4\%) & 14 (1.2\%) \\
+8M  & 4251  & 2225  & 1.91 & 39 (1.8\%) & 16 (0.7\%) \\
+16M & 8493  & 4405  & 1.93 & 62 (1.4\%) & 17 (0.4\%) \\
+32M & 17145 & 8700  & 1.97 & 79 (0.9\%) & $\approx0$ \\
+64M & 34386 & 17436 & 1.97 & 44 (0.3\%) & $\approx0$ \\
+\bottomrule
+\multicolumn{6}{@{}L{0.95\columnwidth}@{}}{\scriptsize Times and speedup: \texttt{while:10}. Halo and all-reduce: \texttt{while:1}, measured by disabling each in turn; percentages are shares of the two-GPU iteration.}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig15_two_gpus.png}
+\caption{No preconditioner. (A) Two-GPU speedup per iteration in each execution mode. (B) Whole-solve speedup over one GPU with \texttt{stream:1} for combinations of GPU count, communication method and graph mode.}
+\label{fig:mgpu}
+\end{figure*}
+
+\subsection{Which Preconditioners Solve the Paper's System?}
+\label{sec:res-conv}
+\label{sec:res-prec}
+Fig.~\ref{fig:conv} and Table~\ref{tab:conv} show how each solve ends.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig19_convergence.png}
+\caption{True relative residual $\|b-Ax\|/\|b\|$ when each solve ends (rule R, at most 1000 iterations), on one GPU (A) and two GPUs (B). Only ILU(0) reaches the tolerance. The paper's solver stops by its own rule with a residual above 1.}
+\label{fig:conv}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Outcome of Each Solve: Iterations Executed and True Relative Residual at Exit (One GPU Unless Noted)}
+\label{tab:conv}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}L{0.25\columnwidth}C{0.165\columnwidth}C{0.165\columnwidth}C{0.165\columnwidth}C{0.165\columnwidth}@{}}
+\toprule
+Preconditioner & 1M & 4M & 16M & 64M \\
+\midrule
+paper's solver (rule P) & 173, 1.79 & 224, 1.67 & 326, 1.65 & 319, 1.74 \\
+none & brk.\ 124, 6.3 & brk.\ 171, 441 & brk.\ 354, 221 & brk.\ 191, 52 \\
+Jacobi & max, 56 & max, 2.2 & max, 3.4 & max, 7.0 \\
+block-Jac./poly., 2 & max, 23 & max, 46 & max, 223 & brk.\ 43, 2618 \\
+polynomial, 8 & max, 223 & max, 362 & max, 638 & max, 1398 \\
+ISAI & brk.\ 505, 3709 & max, $4{\times}10^{6}$ & max, 3946 & max, $8{\times}10^{4}$ \\
+\textbf{ILU(0)} & \textbf{1}, $5{\times}10^{-13}$ & \textbf{1}, $9{\times}10^{-13}$ & \textbf{1}, $2{\times}10^{-11}$ & \textbf{1}, $5{\times}10^{-12}$ \\
+\textbf{ILU(0), 2 GPUs} & \textbf{8}, $3{\times}10^{-10}$ & \textbf{8}, $1{\times}10^{-7}$ & \textbf{9}, $4{\times}10^{-7}$ & \textbf{8}, $9{\times}10^{-12}$ \\
+\bottomrule
+\multicolumn{5}{@{}L{0.95\columnwidth}@{}}{\scriptsize ``max'': 1000 iterations without converging; ``brk.'': breakdown (a BiCGStab scalar became zero or not finite) at the given iteration.}
+\end{tabular}
+\end{table}
+
+\emph{The paper's system is not solved by the paper's solver.} At every size it stops, by rule~P, with $\|b-Ax\|/\|b\|=1.6$--$1.8$. A residual above 1 means the returned $x$ fits the equations worse than $x=0$ does. At 1M the paper's solution has $\|x\|=774.1$; the true solution has $\|x\|=1\,875\,438$. The reason is the matrix: its diagonal entries are random in $[0,1]$ while each row's off-diagonal entries add up to about 3, so it is far from diagonally dominant, and its solution is large. Rule~P only tests whether $\|x\|$ has stopped changing, which hides this.
+
+\emph{Without preconditioning, textbook BiCGStab breaks down} at every size, after 69--354 iterations, with the residual still above 1.
+
+\emph{The fully parallel preconditioners do not help.} Jacobi, block-Jacobi sweeps, the polynomials and ISAI reach 1000 iterations or break down, at every size and on one and two GPUs. A Neumann series only approximates $A^{-1}$ well when $D^{-1}A$ is close to the identity, which this matrix is far from, and higher degrees mostly make it worse. ISAI approximates the inverses of the triangular factors by keeping only 4 diagonals of each; for these factors the dropped part is large.
+
+\emph{ILU(0) solves the system.} On one GPU it needs one iteration at every size, as predicted from $LU=A$, and reaches residuals of $10^{-13}$--$10^{-11}$. On two GPUs it needs 5--9 iterations (residuals $10^{-12}$--$10^{-6}$), because each GPU's factorization ignores the coupling across the boundary between the halves.
+
+\emph{The paper's product with a preconditioner.} Run with the paper's accumulating SpMV and rule~P, block-Jacobi and the degree-2 polynomial ``converge'' after 50 iterations with a residual of 163, ISAI after 397 with 361, and two-GPU ILU(0) needs 54 iterations to reach only $1.2\times10^{-2}$, against 8 iterations to $2.6\times10^{-10}$ with the standard product. In the main runs, rule~P was met at iteration 986 by the degree-8 polynomial (1M, two GPUs) with a residual above 200. Rule~P cannot tell a solved system from an unsolved one.
+
+\subsection{Cost per Iteration}
+\label{sec:res-cost}
+Table~\ref{tab:cost} shows what each preconditioner adds to one iteration. ``Rest'' (iteration minus the two applies, which were also timed alone) is 564--572\,\textmu s for every preconditioner, 1--3\% above the unpreconditioned iteration, so the measurements are consistent; the ratios are the same at all sizes because every preconditioner, like the solver, is limited by memory bandwidth. Jacobi matches the cost model of our evaluation plan. Block-Jacobi sweeps, the polynomials and ISAI cost 1.6--7$\times$ more than predicted: the model assumed that each sweep reads only vectors and that the polynomial's matrix products would be merged with the SpMV that follows each apply, whereas our implementation makes a separate pass over the 7 matrix diagonals per term. Since none of these preconditioners converges, merging the passes would not change any conclusion. ILU(0) makes an iteration 8.1$\times$ as expensive at 1M (5.5$\times$ at 16M), which does not matter when it needs one iteration instead of hundreds.
+
+\begin{table}[!t]
+\centering
+\caption{Time per Iteration at 1M, One GPU (\textmu s; \texttt{stream:1}, fixed iterations)}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Preconditioner & Iteration & 2 applies & Rest & Extra & Predicted \\
+\midrule
+none & 557 & -- & -- & -- & -- \\
+Jacobi & 643 & fused & -- & +15\% & +12\% \\
+Jacobi, separate & 675 & 110 & 565 & +21\% & +18\% \\
+ISAI & 843 & 274 & 569 & +51\% & +25\% \\
+block-Jacobi, 2 & 1300 & 733 & 566 & +133\% & +18\% \\
+polynomial, 2 & 1300 & 732 & 568 & +133\% & +84\% \\
+polynomial, 8 & 3168 & 2596 & 572 & +469\% & +252\% \\
+ILU(0) & 4507 & 3943 & 564 & +709\% & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Time to Solution}
+\label{sec:res-tts}
+Fig.~\ref{fig:tts} and Table~\ref{tab:tts} compare ILU(0) with the paper's solver. The comparison is generous to the paper's solver, which does not produce a solution.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig21_time_to_solution.png}
+\caption{Time to solution of ILU(0) (best mode) against the paper's solver (\texttt{stream:1}), which stops with a residual of 1.6--1.8. ILU(0) residuals are $10^{-13}$ to $10^{-6}$. (A) One GPU. (B) Two GPUs, where each GPU factors only its own half.}
+\label{fig:tts}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{ILU(0) Time to Solution (ms). ``Reused'': Setup Shared by 100 Solves. Ratio: Paper's Solver / ILU(0) One Solve}
+\label{tab:tts}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}rcrrrrrr@{}}
+\toprule
+$N$ & GPUs & Paper & Setup & Solve & One solve & Reused & Ratio \\
+\midrule
+1M & 1 & 100 & 116 & 4.9 & 121 & 6.1 & 0.83 \\
+2M & 1 & 210 & 229 & 7.4 & 236 & 9.6 & 0.89 \\
+4M & 1 & 480 & 459 & 13.2 & 472 & 17.8 & 1.02 \\
+8M & 1 & 1242 & 906 & 24.5 & 931 & 33.6 & 1.33 \\
+16M & 1 & 2771 & 1797 & 47.3 & 1844 & 65.2 & 1.50 \\
+32M & 1 & 5060 & 3569 & 93.1 & 3663 & 128.8 & 1.38 \\
+64M & 1 & 10973 & 7272 & 184.6 & 7456 & 257.3 & 1.47 \\
+\midrule
+1M & 2 & 67 & 80 & 26.2 & 106 & 27.0 & 0.63 \\
+16M & 2 & 1439 & 976 & 212.9 & 1189 & 222.6 & 1.21 \\
+64M & 2 & 5543 & 3964 & 718.3 & 4682 & 757.9 & 1.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \emph{The setup dominates.} Factorizing and building the chunk maps takes about 114\,ns per unknown in single-threaded host code (7.3\,s at 64M); the GPU solve takes 2.5\% of that.
+\item \emph{Including the setup}, ILU(0) on one GPU is 12--21\% slower than the paper's solver at 1--2M, equal at 4M and 1.3--1.5$\times$ faster from 8M up, while being the only method here that solves the system.
+\item \emph{With the setup reused} (the same matrix with many right-hand sides), ILU(0) takes 6\,ms at 1M and 257\,ms at 64M, 16--43$\times$ less than the paper's solver; the solve alone is 20--59$\times$ shorter.
+\item \emph{Two GPUs make ILU(0) slower.} The block factorization needs 5--9 iterations instead of 1. At 64M the two-GPU solve takes 718\,ms against 185\,ms on one GPU; only the setup benefits (1.8$\times$ faster, run in parallel).
+\end{itemize}
+
+\subsection{The ILU(0) Apply}
+\label{sec:res-ilu}
+The chunked triangular solves are 270--730$\times$ faster than one GPU thread per solve (Fig.~\ref{fig:ilu}A): at 64M the two applies of one iteration take 143\,ms instead of 105\,s. Without them ILU(0) would be useless on a GPU, since one sequential iteration at 64M takes 10$\times$ the paper's entire solve. At small sizes the scan over chunk starts is the bottleneck: 567\,\textmu s per triangular solve at 1M, 58\% of the apply (Fig.~\ref{fig:ilu}B). It runs on one thread block over about 16\,000 chunks, so its time hardly depends on $N$; this is also why the two-GPU apply is only 1.3$\times$ faster than the one-GPU apply at 1M (1.98$\times$ at 64M). The GPU is busy 96--100\% of the time in every profiled configuration.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig24_ilu0_solves.png}
+\caption{(A) Time of the two ILU(0) applies of one iteration: chunked parallel triangular solves against one GPU thread per solve. (B) GPU time of one iteration by kernel group at 1M on one GPU (Nsight Systems).}
+\label{fig:ilu}
+\end{figure*}
+
+\subsection{CUDA Graphs and Two GPUs with Preconditioners}
+\label{sec:res-graphprec}
+\emph{Graphs.} A graph saves a roughly fixed 1.5--2\,\textmu s per kernel launch: at 1M on one GPU the saving grows from 15\,\textmu s per iteration with 8 kernels to 30\,\textmu s with ILU(0)'s 20 and 41\,\textmu s with the degree-8 polynomial's 26 (Fig.~\ref{fig:graphprec}B). The relative gain, however, falls as kernels are added, because the added kernels are long (Fig.~\ref{fig:graphprec}A): from 2.9\% without a preconditioner to 0.7\% for ILU(0) on one GPU, and from 4--10\% to 1.0\% on two (on two GPUs at 1M the \texttt{stream:1} baseline varied between 370 and 394\,\textmu s across repetitions, so the unpreconditioned gain is uncertain within that range). ILU(0)'s twelve extra kernels add 3.9\,ms of work but only about 15\,\textmu s of launch overhead. From 16M up the gain is at most 0.4\% for every preconditioner, and at 64M it is within run-to-run variation. \texttt{while:10} gives the same gains as \texttt{graph:10} within one point.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig22_graph_gain.png}
+\caption{Gain of \texttt{graph:10} over \texttt{stream:1} at 1M against the number of kernels per iteration, for all preconditioners on one and two GPUs. (A) Relative gain. (B) Absolute time saved per iteration.}
+\label{fig:graphprec}
+\end{figure*}
+
+\emph{Two GPUs.} Per iteration, two GPUs give 1.35--1.76$\times$ at 1M, 1.85--1.96$\times$ at 8M and 1.98--2.01$\times$ at 64M for every preconditioner. Block-Jacobi sweeps scale best at small sizes, because their applies need no communication; ILU(0) scales worst, because of the serial scan. The global polynomial needs one halo exchange per term, $2+2(d+1)$ per iteration instead of 2: at 1M the halo exchanges cost 45\,\textmu s per iteration without a preconditioner, 200\,\textmu s with degree 2 and 612\,\textmu s with degree 8 (22--31\,\textmu s each, 27\% of the degree-8 iteration), falling to 2\% at 16M. The three all-reduces stay at 4--38\,\textmu s per iteration for every preconditioner. ILU(0) and block-Jacobi spend under 1\% of the iteration communicating; their price is paid in iterations instead. P2P and NCCL give the same ILU(0) solve times within 2\%.
+
+%======================================================================
+\section{Discussion}
+\label{sec:disc}
+
+\subsection{Hypotheses}
+\begin{table}[!t]
+\centering
+\caption{Status of the Hypotheses}
+\label{tab:hyp}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.08\columnwidth}L{0.62\columnwidth}L{0.22\columnwidth}@{}}
+\toprule
+& Evidence & Verdict \\
+\midrule
+H1 & No fully parallel preconditioner solves the paper's system at any size; ILU(0) solves it in 1 iteration (1 GPU) or 5--9 (2 GPUs). & Not supported on the paper's matrix \\
+H2 & Relative graph gain rises as work per GPU falls (1M vs.\ 64M; 2 GPUs vs.\ 1). More kernels give more absolute but less relative saving (ILU(0): 0.7\%). & Partly supported \\
+H3 & Halo exchange costs 2--4$\times$ the all-reduces without a preconditioner, and up to 27\% of the iteration with the global polynomial. & Not supported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:hyp} summarizes the evidence. \emph{H1} assumed a matrix on which both kinds of preconditioner converge, so that their cost per iteration decides the race; on the paper's matrix only ILU(0) converges, and wins wherever a comparison is possible. \emph{H2} holds in its first part, as already shown without a preconditioner, but its second part does not: on this GPU even the triangular-solve kernels take hundreds of microseconds, so the ``many short kernels'' case did not arise. \emph{H3} is reversed: the halo exchange is the main communication cost, because it is the first point where one GPU waits for the other.
+
+\subsection{Scope and Design Choices}
+Several choices shape the results above.
+\begin{itemize}
+\item \emph{Order of work.} Graphs and multi-GPU execution were built before preconditioning, because they need no change to the algorithm and can be validated against the published iteration counts.
+\item \emph{Test problem.} To keep every result comparable with~\cite{khan2026intra}, we use only its matrix, sizes and generator, not other test matrices (e.g.\ from the SuiteSparse collection~\cite{davis2011suitesparse}). H1 is therefore decided on one matrix.
+\item \emph{Algorithm for preconditioning.} Preconditioned runs use the textbook SpMV and a residual stopping rule instead of the paper's variant (Section~\ref{sec:prec}); Section~\ref{sec:res-conv} shows this is necessary.
+\item \emph{Communication in graphs.} NCCL cannot be captured inside a WHILE node with CUDA~12.4 and NCCL~2.21, so we added the P2P variant, which can.
+\item \emph{Preconditioners.} ILU(0) uses our chunked triangular solves rather than cuSPARSE, so that it is exact and capturable in the WHILE graph. ParILU~\cite{chow2015parilu} and AmgX~\cite{naumov2015amgx} were not implemented. Each node has two GPUs, so scaling stops at two.
+\end{itemize}
+
+\subsection{Limitations}
+All results are for one matrix, whose band structure is what makes ILU(0) exact; on a matrix whose LU factors fill in, ILU(0) would be an approximation and the outcome of H1 could differ. The ILU(0) and ISAI setups are single-threaded host code and dominate the ILU(0) time to solution; a parallel or GPU setup, and a multi-level scan in the triangular solves, are the obvious next improvements. Fixed-iteration timings of one-GPU ILU(0) continue after the exact solution is reached, where the scalars become 0/0; the GPU executes the same instructions regardless, and full solves are timed separately. The installed Nsight Systems (2023.1) cannot decode WHILE graphs, so profiles of that mode were taken from \texttt{graph:10}.
+
+\subsection{Implications for the Baseline Study}
+Two results bear on~\cite{khan2026intra} directly. First, its streams gain is a measurement artifact (Section~\ref{sec:repro}). Second, its test problem is not solved by its solver: the stopping rule~P reports convergence while the residual stays above 1 at every size. Any speedup reported on this problem is therefore a speedup of 172--325 iterations of a method that does not converge, and timing comparisons should be made with a residual-based stopping rule.
+
+%======================================================================
+\section{Conclusion}
+We reproduced a GPU BiCGStab study on identical hardware and extended it with CUDA Graphs, two GPUs and preconditioning. The reproduction confirmed the study's iteration counts and speedups but not its streams gain, which comes from page migration. A solver with device-resident scalars runs the whole solve, on one or two GPUs, as a single CUDA Graph with a WHILE node and gives bit-identical results in every mode. CUDA Graphs remove a fixed 1.5--2\,\textmu s per kernel launch, which matters only when iterations are short (2.9\% at 1M on one GPU, about 5\% on two). A second GPU nearly halves the time per iteration, and together they make the unpreconditioned solver about 3$\times$ faster than the published code. Preconditioning changed the picture most: the paper's solver does not actually solve the paper's system, textbook BiCGStab breaks down on it, and cheap fully parallel preconditioners do not help, whereas ILU(0), exact on this banded matrix and applied with GPU-parallel triangular solves, solves it in one iteration, faster than the paper's solver from 4M unknowns up even including its setup, and 16--43$\times$ faster when the setup is reused. On two GPUs the block-split ILU(0) needs 5--9 iterations and is slower than on one, so for this problem the best configuration is one GPU with ILU(0). The remaining costs are the host-side setup and the serial scan in the triangular solves.
+
+\section*{Code and Data Availability}
+The solver, the patched baseline codes, all cluster job scripts, the measured data and the plotting scripts are available at \url{https://github.com/AbdussamadAI/Preconditioned-BiCGStab}. The repository README maps each table and figure to the source file, job script and data file that produced it, and lists the software versions used. The test matrix is generated by the code, so no external dataset is needed; the Nsight Systems traces are attached to the repository as a release.
+
+\section*{Acknowledgment}
+This work was carried out in the course COE-509 at King Fahd University of Petroleum and Minerals. The authors thank Dr.\ Ayaz H.\ Khan for the course and for making the code of~\cite{khan2026intra} publicly available.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

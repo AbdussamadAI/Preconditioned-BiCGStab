@@ -1,0 +1,118 @@
+built bin/bicgstab_mgpu
+== E1 1 GPU الأربعاء 11 نوفمبر 2026 +03 23:35:21
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== E2 2 GPUs الأربعاء 11 نوفمبر 2026 +03 23:47:50
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== E3 K sweep الأربعاء 11 نوفمبر 2026 +03 23:59:23
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=2] body nodes=16: type0=16  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=5] body nodes=40: type0=40  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=20] body nodes=160: type0=160  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=50] body nodes=400: type0=400  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=2] body nodes=16: type0=16  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=5] body nodes=40: type0=40  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=10] body nodes=80: type0=80  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=20] body nodes=160: type0=160  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=50] body nodes=400: type0=400  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== E4 2-GPU time split الأربعاء 11 نوفمبر 2026 +03 23:59:48
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+[while K=1] body nodes=8: type0=8  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+== E5 nsys الخميس 12 نوفمبر 2026 +03  0:10:05
+results/raw/p7:
+total 140
+drwxr-xr-x  3 slurm_g202215160 grp_ayazkhan  4096 نوفمبر 11 23:59 .
+drwxr-xr-x 13 slurm_g202215160 grp_ayazkhan  4096 نوفمبر 11 23:35 ..
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 22824 نوفمبر 11 23:47 e1_1gpu.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 39559 نوفمبر 11 23:59 e2_2gpu.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2849 نوفمبر 11 23:59 e2_nccl_stderr.txt
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 23655 نوفمبر 11 23:59 e3_k.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 20276 نوفمبر 12 00:10 e4_split.csv
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan   780 نوفمبر 11 23:35 gpus.txt
+drwxr-xr-x  2 slurm_g202215160 grp_ayazkhan  4096 نوفمبر 12  2026 nsys
+
+results/raw/p7/nsys:
+total 18312
+drwxr-xr-x 2 slurm_g202215160 grp_ayazkhan    4096 نوفمبر 12  2026 .
+drwxr-xr-x 3 slurm_g202215160 grp_ayazkhan    4096 نوفمبر 11 23:59 ..
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  324201 نوفمبر 12 00:10 n1M_graphK10_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1286144 نوفمبر 12 00:10 n1M_graphK10_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  408415 نوفمبر 12 00:10 n1M_graphK10_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1617920 نوفمبر 12 00:10 n1M_graphK10_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  327404 نوفمبر 12 00:10 n1M_graphK1_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1306624 نوفمبر 12 00:10 n1M_graphK1_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  429173 نوفمبر 12 00:10 n1M_graphK1_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1683456 نوفمبر 12 00:10 n1M_graphK1_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  400799 نوفمبر 12 00:10 n1M_host_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1400832 نوفمبر 12 00:10 n1M_host_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  564802 نوفمبر 12 00:10 n1M_host_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1933312 نوفمبر 12 00:10 n1M_host_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  365237 نوفمبر 12 00:10 n1M_streamK1_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1327104 نوفمبر 12 00:10 n1M_streamK1_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  489997 نوفمبر 12 00:10 n1M_streamK1_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1769472 نوفمبر 12 00:10 n1M_streamK1_g2.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  277944 نوفمبر 12 00:10 n1M_whileK1_g1.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1105920 نوفمبر 12 00:10 n1M_whileK1_g1.sqlite
+-rw-rw-r-- 1 slurm_g202215160 grp_ayazkhan  302441 نوفمبر 12 00:10 n1M_whileK1_g2.nsys-rep
+-rw-r--r-- 1 slurm_g202215160 grp_ayazkhan 1286144 نوفمبر 12 00:10 n1M_whileK1_g2.sqlite
+done الخميس 12 نوفمبر 2026 +03  0:10:37

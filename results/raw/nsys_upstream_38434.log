@@ -1,0 +1,278 @@
+jrcai16
+2026-10-30T15:52:40+03:00
+NVIDIA RTX A4500, 550.90.07
+NVIDIA RTX A4500, 550.90.07
+NVIDIA Nsight Systems version 2023.4.4.54-234433681190v0
+### UPSTREAM: b3b3d56 Edited metadata.yml; local changes: 0
+### diff streams vs nostreams source:
+11c11
+< #define CUDA_STREAMS
+---
+> //#define CUDA_STREAMS
+ebbae0e82f36ff5e206b0b53575cda45  ../bicgstab/code/bicgstab_clean.cu
+cc880710049603b2455d587c95fe96fd  /tmp/tmp.gKeYJj1Frq/nostreams.cu
+ebbae0e82f36ff5e206b0b53575cda45  /tmp/tmp.gKeYJj1Frq/streams.cu
+884d253277fcc204dca245e4da183839  results/raw/nsys_upstream_38434/paper_nostreams
+e0389aa6c14dcb5bed98244a1e67ecd0  results/raw/nsys_upstream_38434/paper_streams
+### PROFILES (output: iter,err,ms)
+--- paper_streams_1M
+146,862.492899,184.145920
+--- paper_nostreams_1M
+146,862.492899,183.498718
+--- paper_streams_2M
+157,1229.103307,324.577728
+--- paper_nostreams_2M
+157,1229.103307,324.260590
+--- paper_streams_4M
+221,1462.345088,790.448853
+--- paper_nostreams_4M
+221,1462.345088,798.415222
+--- paper_streams_8M
+222,2206.562484,1534.424927
+--- paper_nostreams_8M
+222,2206.562484,1535.647705
+--- paper_streams_16M
+265,2963.667591,3587.626709
+--- paper_nostreams_16M
+265,2963.667591,3585.198730
+### OVERLAP ANALYSIS
+=== results/raw/nsys_upstream_38434/paper_nostreams_16M.sqlite
+window 3556.49 ms | kernels 5846 | summed 3519.31 ms | busy 3519.31 ms | overlap 0.000 ms (0.00% of kernel time) | idle 1.0%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     532   1496.48    2812.9
+   axpy_kernel_val                              1594   1073.09     673.2
+   copy_kernel                                  1062    478.48     450.5
+   dot_kernel                                   1329    466.99     351.4
+   reduce_1Block_kernel                         1329      4.26       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                  1067   2388.87
+   cudaMemcpyAsync_v3020                        1329   1136.40
+   cudaFree_v3020                                 13     48.21
+   cudaLaunchKernel_v7000                       5845     16.87
+   cudaStreamGetCaptureInfo_v2_v11030           6645      1.34
+   cudaStreamSynchronize_v3020                  1329      0.84
+   cudaEventRecord_v3020                        1330      0.81
+   cudaEventSynchronize_v3020                      1      0.02
+
+=== results/raw/nsys_upstream_38434/paper_nostreams_1M.sqlite
+window 150.71 ms | kernels 3228 | summed 130.37 ms | busy 130.37 ms | overlap 0.000 ms (0.00% of kernel time) | idle 13.5%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     294     52.28     177.8
+   axpy_kernel_val                               880     37.77      42.9
+   dot_kernel                                    734     20.92      28.5
+   copy_kernel                                   586     17.03      29.1
+   reduce_1Block_kernel                          734      2.36       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   591     84.07
+   cudaMemcpyAsync_v3020                         734     51.42
+   cudaLaunchKernel_v7000                       3227      8.99
+   cudaFree_v3020                                 13      3.37
+   cudaStreamGetCaptureInfo_v2_v11030           3670      0.72
+   cudaStreamSynchronize_v3020                   734      0.46
+   cudaEventRecord_v3020                         735      0.40
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_upstream_38434/paper_nostreams_2M.sqlite
+window 293.27 ms | kernels 3470 | summed 270.92 ms | busy 270.92 ms | overlap 0.000 ms (0.00% of kernel time) | idle 7.6%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     316    111.96     354.3
+   axpy_kernel_val                               946     80.51      85.1
+   dot_kernel                                    789     39.66      50.3
+   copy_kernel                                   630     36.17      57.4
+   reduce_1Block_kernel                          789      2.63       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   635    179.35
+   cudaMemcpyAsync_v3020                         789     96.79
+   cudaLaunchKernel_v7000                       3469     10.24
+   cudaFree_v3020                                 13      6.54
+   cudaStreamGetCaptureInfo_v2_v11030           3945      0.77
+   cudaStreamSynchronize_v3020                   789      0.49
+   cudaEventRecord_v3020                         790      0.45
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_upstream_38434/paper_nostreams_4M.sqlite
+window 775.30 ms | kernels 4878 | summed 744.89 ms | busy 744.89 ms | overlap 0.000 ms (0.00% of kernel time) | idle 3.9%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     444    312.99     704.9
+   axpy_kernel_val                              1330    224.96     169.1
+   dot_kernel                                   1109    102.90      92.8
+   copy_kernel                                   886    100.58     113.5
+   reduce_1Block_kernel                         1109      3.47       3.1
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   891    500.31
+   cudaMemcpyAsync_v3020                        1109    250.51
+   cudaLaunchKernel_v7000                       4877     14.22
+   cudaFree_v3020                                 13     12.51
+   cudaStreamGetCaptureInfo_v2_v11030           5545      1.09
+   cudaEventRecord_v3020                        1110      0.67
+   cudaStreamSynchronize_v3020                  1109      0.67
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_upstream_38434/paper_nostreams_8M.sqlite
+window 1515.52 ms | kernels 4900 | summed 1484.55 ms | busy 1484.55 ms | overlap 0.000 ms (0.00% of kernel time) | idle 2.0%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     446    629.48    1411.4
+   axpy_kernel_val                              1336    450.80     337.4
+   copy_kernel                                   890    201.37     226.3
+   dot_kernel                                   1114    199.41     179.0
+   reduce_1Block_kernel                         1114      3.50       3.1
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   895   1004.57
+   cudaMemcpyAsync_v3020                        1114    485.91
+   cudaFree_v3020                                 13     24.68
+   cudaLaunchKernel_v7000                       4899     14.07
+   cudaStreamGetCaptureInfo_v2_v11030           5570      1.10
+   cudaStreamSynchronize_v3020                  1114      0.69
+   cudaEventRecord_v3020                        1115      0.66
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_upstream_38434/paper_streams_16M.sqlite
+window 3554.85 ms | kernels 5846 | summed 3526.48 ms | busy 3517.19 ms | overlap 9.287 ms (0.26% of kernel time) | idle 1.1%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     532   1496.67    2813.3
+   axpy_kernel_val                              1594   1076.48     675.3
+   copy_kernel                                  1062    481.80     453.7
+   dot_kernel                                   1329    467.22     351.6
+   reduce_1Block_kernel                         1329      4.31       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       530    5.943
+                  axpy_kernel_val@s15 || copy_kernel@s18                       266    2.346
+                  axpy_kernel_val@s17 || dot_kernel@s16                        266    0.998
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   536   2383.56
+   cudaMemcpyAsync_v3020                        1329    659.66
+   cudaStreamSynchronize_v3020                  2658    478.77
+   cudaFree_v3020                                 13     48.43
+   cudaLaunchKernel_v7000                       5845     17.13
+   cudaEventRecord_v3020                        1862      1.48
+   cudaStreamGetCaptureInfo_v2_v11030           6645      1.35
+   cudaEventQuery_v3020                          797      0.44
+
+=== results/raw/nsys_upstream_38434/paper_streams_1M.sqlite
+window 150.42 ms | kernels 3228 | summed 132.02 ms | busy 129.61 ms | overlap 2.415 ms (1.83% of kernel time) | idle 13.8%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     294     52.36     178.1
+   axpy_kernel_val                               880     38.45      43.7
+   dot_kernel                                    734     21.17      28.8
+   copy_kernel                                   586     17.59      30.0
+   reduce_1Block_kernel                          734      2.45       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       292    1.384
+                  axpy_kernel_val@s15 || copy_kernel@s18                       147    0.552
+                  axpy_kernel_val@s17 || dot_kernel@s16                        147    0.479
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   298     81.56
+   cudaMemcpyAsync_v3020                         734     35.75
+   cudaStreamSynchronize_v3020                  1468     17.21
+   cudaLaunchKernel_v7000                       3227      8.95
+   cudaFree_v3020                                 13      3.36
+   cudaEventRecord_v3020                        1029      0.77
+   cudaStreamGetCaptureInfo_v2_v11030           3670      0.74
+   cudaEventQuery_v3020                          440      0.23
+
+=== results/raw/nsys_upstream_38434/paper_streams_2M.sqlite
+window 292.15 ms | kernels 3470 | summed 272.59 ms | busy 269.55 ms | overlap 3.036 ms (1.11% of kernel time) | idle 7.7%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     316    111.95     354.3
+   axpy_kernel_val                               946     81.21      85.8
+   dot_kernel                                    789     39.79      50.4
+   copy_kernel                                   630     37.00      58.7
+   reduce_1Block_kernel                          789      2.64       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       314    1.756
+                  axpy_kernel_val@s15 || copy_kernel@s18                       158    0.842
+                  axpy_kernel_val@s17 || dot_kernel@s16                        158    0.437
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   320    176.18
+   cudaMemcpyAsync_v3020                         789     62.13
+   cudaStreamSynchronize_v3020                  1578     36.29
+   cudaLaunchKernel_v7000                       3469      9.81
+   cudaFree_v3020                                 13      6.54
+   cudaEventRecord_v3020                        1106      0.86
+   cudaStreamGetCaptureInfo_v2_v11030           3945      0.81
+   cudaEventQuery_v3020                          473      0.26
+
+=== results/raw/nsys_upstream_38434/paper_streams_4M.sqlite
+window 773.81 ms | kernels 4878 | summed 748.84 ms | busy 742.96 ms | overlap 5.887 ms (0.79% of kernel time) | idle 4.0%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     444    312.64     704.1
+   axpy_kernel_val                              1330    226.79     170.5
+   dot_kernel                                   1109    103.31      93.2
+   copy_kernel                                   886    102.51     115.7
+   reduce_1Block_kernel                         1109      3.59       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       442    3.909
+                  axpy_kernel_val@s15 || copy_kernel@s18                       222    1.335
+                  axpy_kernel_val@s17 || dot_kernel@s16                        222    0.643
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   448    495.65
+   cudaMemcpyAsync_v3020                        1109    152.36
+   cudaStreamSynchronize_v3020                  2218    100.92
+   cudaLaunchKernel_v7000                       4877     13.88
+   cudaFree_v3020                                 13     12.64
+   cudaEventRecord_v3020                        1554      1.20
+   cudaStreamGetCaptureInfo_v2_v11030           5545      1.09
+   cudaEventQuery_v3020                          665      0.35
+
+=== results/raw/nsys_upstream_38434/paper_streams_8M.sqlite
+window 1513.69 ms | kernels 4900 | summed 1490.29 ms | busy 1482.42 ms | overlap 7.864 ms (0.53% of kernel time) | idle 2.1%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     446    629.40    1411.2
+   axpy_kernel_val                              1336    453.25     339.3
+   copy_kernel                                   890    204.31     229.6
+   dot_kernel                                   1114    199.75     179.3
+   reduce_1Block_kernel                         1114      3.57       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       444    5.030
+                  axpy_kernel_val@s15 || copy_kernel@s18                       223    1.951
+                  axpy_kernel_val@s17 || dot_kernel@s16                        223    0.883
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   450    999.84
+   cudaMemcpyAsync_v3020                        1114    286.12
+   cudaStreamSynchronize_v3020                  2228    201.52
+   cudaFree_v3020                                 13     24.31
+   cudaLaunchKernel_v7000                       4899     14.21
+   cudaEventRecord_v3020                        1561      1.20
+   cudaStreamGetCaptureInfo_v2_v11030           5570      1.12
+   cudaEventQuery_v3020                          668      0.37
+
+total 55188
+drwxr-xr-x  2 slurm_g202215160 grp_ayazkhan    4096 أكتوبر 30 15:53 .
+drwxr-xr-x 11 slurm_g202215160 grp_ayazkhan    4096 أكتوبر 30 15:52 ..
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan 1343465 أكتوبر 30 15:53 paper_nostreams_16M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 9089024 أكتوبر 30 15:53 paper_nostreams_16M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  712044 أكتوبر 30 15:52 paper_nostreams_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 2244608 أكتوبر 30 15:52 paper_nostreams_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  765887 أكتوبر 30 15:52 paper_nostreams_2M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 2666496 أكتوبر 30 15:52 paper_nostreams_2M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  956187 أكتوبر 30 15:53 paper_nostreams_4M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 3690496 أكتوبر 30 15:53 paper_nostreams_4M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan 1047587 أكتوبر 30 15:53 paper_nostreams_8M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 5165056 أكتوبر 30 15:53 paper_nostreams_8M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan 1439375 أكتوبر 30 15:53 paper_streams_16M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 9146368 أكتوبر 30 15:53 paper_streams_16M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  768488 أكتوبر 30 15:52 paper_streams_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 2351104 أكتوبر 30 15:52 paper_streams_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  818304 أكتوبر 30 15:52 paper_streams_2M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 2670592 أكتوبر 30 15:52 paper_streams_2M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan 1041257 أكتوبر 30 15:53 paper_streams_4M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 3850240 أكتوبر 30 15:53 paper_streams_4M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan 1133936 أكتوبر 30 15:53 paper_streams_8M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 5320704 أكتوبر 30 15:53 paper_streams_8M.sqlite
+### DONE
+2026-10-30T15:53:42+03:00

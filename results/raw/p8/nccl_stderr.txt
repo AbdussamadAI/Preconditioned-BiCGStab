@@ -1,0 +1,21 @@
+[ilu0] nloc=500000 chunk=31 chunks=16130 groups=253 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[ilu0] nloc=1000000 chunk=62 chunks=16130 groups=253 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[ilu0] nloc=2000000 chunk=123 chunks=16261 groups=255 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[ilu0] nloc=4000000 chunk=245 chunks=16327 groups=256 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[ilu0] nloc=8000000 chunk=489 chunks=16360 groups=256 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[ilu0] nloc=16000000 chunk=977 chunks=16377 groups=256 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[ilu0] nloc=32000000 chunk=1954 chunks=16377 groups=256 x 64
+[while K=10] body nodes=331: type0=280 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument

@@ -1,0 +1,3 @@
+[submodule "bicgstab"]
+	path = bicgstab
+	url = https://github.com/Research-Resources/bicgstab.git

@@ -1,0 +1,41 @@
+--- a/code/bicgstab_openmp.c
++++ b/code/bicgstab_openmp.c
+@@ -506,6 +506,12 @@
+ 
+ // STARTS OF SEQUENTIAL EXECUTION
+     struct timeval start, end;
++    double elapsedTime;
++    // repro patch 03: SKIP_SEQ=1 skips the sequential solver + check (placeholders keep the CSV columns)
++    int skip_seq = getenv("SKIP_SEQ") && atoi(getenv("SKIP_SEQ"));
++    if (skip_seq) {
++        printf("-1, 0.000000,0.000000,");
++    } else {
+ 
+ #ifdef ENABLE_NVTX
+     nvtxRangePushA("bicgstab_hepta");
+@@ -513,13 +519,14 @@
+     gettimeofday(&start, NULL);
+     bicgstab_hepta(A_hepta, b, x_hepta, n);
+     gettimeofday(&end, NULL);
+-    double elapsedTime = (end.tv_sec - start.tv_sec) * 1000.0; // sec to ms
++    elapsedTime = (end.tv_sec - start.tv_sec) * 1000.0; // sec to ms
+     elapsedTime += (end.tv_usec - start.tv_usec) / 1000.0; // us to ms
+ #ifdef ENABLE_NVTX
+     nvtxRangePop();
+ #endif
+ //    printf("CPU Execution time: %.6f ms\n", elapsedTime);
+     printf("%.6f,", elapsedTime);
++    }
+ // END OF SEQUENTIAL EXECUTION
+ 
+ // STARTS OF OPENMP EXECUTION
+@@ -538,7 +545,8 @@
+     printf("%.6f,", elapsedTime);
+ // END OF OPENMP EXECUTION
+ 
+-    check_result(x_hepta, x_hepta_openmp, n);
++    if (skip_seq) printf("skipped\n");
++    else check_result(x_hepta, x_hepta_openmp, n);
+     
+     free(x_hepta);
+     free(A_hepta);

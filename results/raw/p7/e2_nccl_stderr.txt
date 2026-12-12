@@ -1,0 +1,28 @@
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument
+[while K=1] body nodes=22: type0=16 type6=1 type7=5  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:1: invalid argument
+[while K=10] body nodes=211: type0=160 type6=1 type7=50  (0=kernel 1=memcpy 2=memset 3=host 4=child 5=empty 6=waitEvent 7=eventRecord 13=conditional)
+graph instantiate failed for while:10: invalid argument

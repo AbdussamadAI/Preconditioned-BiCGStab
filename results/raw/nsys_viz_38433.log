@@ -1,0 +1,269 @@
+jrcai16
+2026-10-30T15:45:13+03:00
+NVIDIA RTX A4500, 550.90.07
+NVIDIA RTX A4500, 550.90.07
+NVIDIA Nsight Systems version 2023.4.4.54-234433681190v0
+### BUILD
+ok
+80d12f1e8fcd7cad04fa67c46d82bff9  bin/gpu_nostreams_s10
+ac45aa8003be20ebcb27ba758ff0adb4  bin/gpu_streams_s10
+8170b1873efdc793486782143ec57a5a  bin/gpu_nostreams_fix_s10
+e22bafd7d6ec1727f398a91cf50ad528  bin/gpu_streams_fix_s10
+eb4d2ae9fc6a7bee4deac15492ca75c9  bin/gpu_nostreams_nopf_s10
+6055b2047815d440185bd64f759f1678  bin/bicgstab_async
+### PAPER SOLVER: streams vs no-streams (fmt: iter,err,ms)
+--- gpu_streams_s10_1M: ./bin/gpu_streams_s10 1000000
+172,774.110537,213.920319
+Generating '/tmp/nsys-report-3005.qdstrm'
+[1/1] [0%                          ] gpu_streams_s10_1M.nsys-rep[1/1] [0%                          ] gpu_streams_s10_1M.nsys-rep[1/1] [9%                          ] gpu_streams_s10_1M.nsys-rep[1/1] [10%                         ] gpu_streams_s10_1M.nsys-rep[1/1] [11%                         ] gpu_streams_s10_1M.nsys-rep[1/1] [12%                         ] gpu_streams_s10_1M.nsys-rep[1/1] [14%                         ] gpu_streams_s10_1M.nsys-rep[1/1] [=15%                        ] gpu_streams_s10_1M.nsys-rep[1/1] [=16%                        ] gpu_streams_s10_1M.nsys-rep[1/1] [=17%                        ] gpu_streams_s10_1M.nsys-rep[1/1] [==21%                       ] gpu_streams_s10_1M.nsys-rep[1/1] [===============66%          ] gpu_streams_s10_1M.nsys-rep[1/1] [====================84%     ] gpu_streams_s10_1M.nsys-rep[1/1] [=====================86%    ] gpu_streams_s10_1M.nsys-rep[1/1] [========================100%] gpu_streams_s10_1M.nsys-rep[1/1] [========================100%] gpu_streams_s10_1M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_streams_s10_1M.nsys-rep
+--- gpu_nostreams_s10_1M: ./bin/gpu_nostreams_s10 1000000
+172,774.110537,208.251846
+Generating '/tmp/nsys-report-43d0.qdstrm'
+[1/1] [0%                          ] gpu_nostreams_s10_1M.nsys-rep[1/1] [0%                          ] gpu_nostreams_s10_1M.nsys-rep[1/1] [5%                          ] gpu_nostreams_s10_1M.nsys-rep[1/1] [7%                          ] gpu_nostreams_s10_1M.nsys-rep[1/1] [9%                          ] gpu_nostreams_s10_1M.nsys-rep[1/1] [10%                         ] gpu_nostreams_s10_1M.nsys-rep[1/1] [11%                         ] gpu_nostreams_s10_1M.nsys-rep[1/1] [13%                         ] gpu_nostreams_s10_1M.nsys-rep[1/1] [14%                         ] gpu_nostreams_s10_1M.nsys-rep[1/1] [=15%                        ] gpu_nostreams_s10_1M.nsys-rep[1/1] [=16%                        ] gpu_nostreams_s10_1M.nsys-rep[1/1] [=17%                        ] gpu_nostreams_s10_1M.nsys-rep[1/1] [==21%                       ] gpu_nostreams_s10_1M.nsys-rep[1/1] [==================75%       ] gpu_nostreams_s10_1M.nsys-rep[1/1] [====================84%     ] gpu_nostreams_s10_1M.nsys-rep[1/1] [=====================86%    ] gpu_nostreams_s10_1M.nsys-rep[1/1] [========================100%] gpu_nostreams_s10_1M.nsys-rep[1/1] [========================100%] gpu_nostreams_s10_1M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_nostreams_s10_1M.nsys-rep
+--- gpu_streams_s10_16M: ./bin/gpu_streams_s10 16000000
+325,2874.915266,4377.192383
+Generating '/tmp/nsys-report-2dd5.qdstrm'
+[1/1] [0%                          ] gpu_streams_s10_16M.nsys-rep[1/1] [0%                          ] gpu_streams_s10_16M.nsys-rep[1/1] [==18%                       ] gpu_streams_s10_16M.nsys-rep[1/1] [==19%                       ] gpu_streams_s10_16M.nsys-rep[1/1] [==20%                       ] gpu_streams_s10_16M.nsys-rep[1/1] [===23%                      ] gpu_streams_s10_16M.nsys-rep[1/1] [====26%                     ] gpu_streams_s10_16M.nsys-rep[1/1] [=====29%                    ] gpu_streams_s10_16M.nsys-rep[1/1] [=====30%                    ] gpu_streams_s10_16M.nsys-rep[1/1] [======33%                   ] gpu_streams_s10_16M.nsys-rep[1/1] [======34%                   ] gpu_streams_s10_16M.nsys-rep[1/1] [======35%                   ] gpu_streams_s10_16M.nsys-rep[1/1] [=======38%                  ] gpu_streams_s10_16M.nsys-rep[1/1] [========40%                 ] gpu_streams_s10_16M.nsys-rep[1/1] [============55%             ] gpu_streams_s10_16M.nsys-rep[1/1] [===============65%          ] gpu_streams_s10_16M.nsys-rep[1/1] [=====================86%    ] gpu_streams_s10_16M.nsys-rep[1/1] [=====================88%    ] gpu_streams_s10_16M.nsys-rep[1/1] [=====================89%    ] gpu_streams_s10_16M.nsys-rep[1/1] [========================100%] gpu_streams_s10_16M.nsys-rep[1/1] [========================100%] gpu_streams_s10_16M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_streams_s10_16M.nsys-rep
+--- gpu_nostreams_s10_16M: ./bin/gpu_nostreams_s10 16000000
+325,2874.915267,4384.645996
+Generating '/tmp/nsys-report-f965.qdstrm'
+[1/1] [0%                          ] gpu_nostreams_s10_16M.nsys-rep[1/1] [0%                          ] gpu_nostreams_s10_16M.nsys-rep[1/1] [==20%                       ] gpu_nostreams_s10_16M.nsys-rep[1/1] [==21%                       ] gpu_nostreams_s10_16M.nsys-rep[1/1] [===22%                      ] gpu_nostreams_s10_16M.nsys-rep[1/1] [====25%                     ] gpu_nostreams_s10_16M.nsys-rep[1/1] [====28%                     ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=====32%                    ] gpu_nostreams_s10_16M.nsys-rep[1/1] [======33%                   ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=======36%                  ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=======37%                  ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=======38%                  ] gpu_nostreams_s10_16M.nsys-rep[1/1] [========41%                 ] gpu_nostreams_s10_16M.nsys-rep[1/1] [========42%                 ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=========43%                ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=============60%            ] gpu_nostreams_s10_16M.nsys-rep[1/1] [================71%         ] gpu_nostreams_s10_16M.nsys-rep[1/1] [=====================89%    ] gpu_nostreams_s10_16M.nsys-rep[1/1] [======================90%   ] gpu_nostreams_s10_16M.nsys-rep[1/1] [========================100%] gpu_nostreams_s10_16M.nsys-rep[1/1] [========================100%] gpu_nostreams_s10_16M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_nostreams_s10_16M.nsys-rep
+### PREFETCH FIX (1M)
+--- gpu_streams_fix_s10_1M: ./bin/gpu_streams_fix_s10 1000000
+172,774.110537,192.113541
+Generating '/tmp/nsys-report-7316.qdstrm'
+[1/1] [0%                          ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [0%                          ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [8%                          ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [9%                          ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [10%                         ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [12%                         ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [13%                         ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [14%                         ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [=15%                        ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [==19%                       ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [===============66%          ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [====================84%     ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [====================85%     ] gpu_streams_fix_s10_1M.nsys-rep[1/1] [========================100%] gpu_streams_fix_s10_1M.nsys-rep[1/1] [========================100%] gpu_streams_fix_s10_1M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_streams_fix_s10_1M.nsys-rep
+--- gpu_nostreams_fix_s10_1M: ./bin/gpu_nostreams_fix_s10 1000000
+172,774.110537,210.485413
+Generating '/tmp/nsys-report-d802.qdstrm'
+[1/1] [0%                          ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [0%                          ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [5%                          ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [7%                          ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [9%                          ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [10%                         ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [11%                         ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [13%                         ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [14%                         ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [=15%                        ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [=16%                        ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [=17%                        ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [===22%                      ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [==================75%       ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [====================84%     ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [=====================86%    ] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [========================100%] gpu_nostreams_fix_s10_1M.nsys-rep[1/1] [========================100%] gpu_nostreams_fix_s10_1M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_nostreams_fix_s10_1M.nsys-rep
+### NO-PREFETCH, page faults (1M)
+--- gpu_nostreams_nopf_s10_1M: ./bin/gpu_nostreams_nopf_s10 1000000
+172,774.110537,220.893860
+Generating '/tmp/nsys-report-888a.qdstrm'
+[1/1] [0%                          ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [0%                          ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [8%                          ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [9%                          ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [10%                         ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [12%                         ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [13%                         ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [14%                         ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [=15%                        ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [==19%                       ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [===============67%          ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [===================81%      ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [===================82%      ] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [========================100%] gpu_nostreams_nopf_s10_1M.nsys-rep[1/1] [========================100%] gpu_nostreams_nopf_s10_1M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/gpu_nostreams_nopf_s10_1M.nsys-rep
+### POSITIVE CONTROL: Phase 5 async on 3 streams (1M)
+--- async_3streams_1M: ./bin/bicgstab_async 1000000 async 1
+1000000,async,1,172,774.110537,191.383362,173
+Generating '/tmp/nsys-report-bc97.qdstrm'
+[1/1] [0%                          ] async_3streams_1M.nsys-rep[1/1] [0%                          ] async_3streams_1M.nsys-rep[1/1] [6%                          ] async_3streams_1M.nsys-rep[1/1] [8%                          ] async_3streams_1M.nsys-rep[1/1] [9%                          ] async_3streams_1M.nsys-rep[1/1] [10%                         ] async_3streams_1M.nsys-rep[1/1] [11%                         ] async_3streams_1M.nsys-rep[1/1] [12%                         ] async_3streams_1M.nsys-rep[1/1] [13%                         ] async_3streams_1M.nsys-rep[1/1] [=17%                        ] async_3streams_1M.nsys-rep[1/1] [=================74%        ] async_3streams_1M.nsys-rep[1/1] [=====================88%    ] async_3streams_1M.nsys-rep[1/1] [========================100%] async_3streams_1M.nsys-rep[1/1] [========================100%] async_3streams_1M.nsys-rep
+Generated:
+    /SLURM/home/slurm_g202215160/coe509/repro/results/raw/nsys_viz_38433/async_3streams_1M.nsys-rep
+### OVERLAP ANALYSIS
+=== results/raw/nsys_viz_38433/async_3streams_1M.sqlite
+window 158.20 ms | kernels 4490 | summed 160.03 ms | busy 152.52 ms | overlap 7.506 ms (4.69% of kernel time) | idle 3.6%
+streams used: [14, 15, 16]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     346     61.69     178.3
+   axpy_kernel_ref                              1036     47.04      45.4
+   dot_kernel                                    864     25.52      29.5
+   copy_kernel                                   689     19.69      28.6
+   reduce_1Block_kernel                          864      4.19       4.8
+   k_beta                                        172      0.71       4.1
+   k_err                                         173      0.46       2.6
+   k_alpha                                       173      0.37       2.1
+   k_omega                                       173      0.37       2.1
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_ref@s14 || axpy_kernel_ref@s16                   346    1.730
+                      copy_kernel@s15 || reduce_1Block_kernel@s14              278    0.679
+                       dot_kernel@s14 || dot_kernel@s16                        173    1.086
+                       dot_kernel@s16 || reduce_1Block_kernel@s14              173    1.475
+                  axpy_kernel_ref@s16 || copy_kernel@s14                       173    0.637
+                  axpy_kernel_ref@s14 || dot_kernel@s16                        173    0.489
+                      copy_kernel@s15 || dot_kernel@s14                        172    0.837
+                      copy_kernel@s15 || k_beta@s14                            172    0.559
+                  axpy_kernel_ref@s16 || mat_vec_hepta_cuda_kernel@s14           1    0.014
+CUDA runtime API in window (count, total ms):
+   cudaStreamSynchronize_v3020                   173    138.31
+   cudaLaunchKernel_v7000                       4480     11.91
+   cudaFree_v3020                                 20      4.38
+   cudaEventRecord_v3020                        2241      0.88
+   cudaStreamGetCaptureInfo_v2_v11030           4308      0.85
+   cudaStreamWaitEvent_v3020                    1551      0.62
+   cudaMemcpyAsync_v3020                         173      0.53
+   cudaFreeHost_v3020                              1      0.31
+
+=== results/raw/nsys_viz_38433/gpu_nostreams_fix_s10_1M.sqlite
+window 178.55 ms | kernels 3800 | summed 154.03 ms | busy 154.03 ms | overlap 0.000 ms (0.00% of kernel time) | idle 13.7%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     346     61.71     178.3
+   axpy_kernel_val                              1036     44.56      43.0
+   dot_kernel                                    864     24.81      28.7
+   copy_kernel                                   690     20.09      29.1
+   reduce_1Block_kernel                          864      2.87       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   695     99.21
+   cudaMemcpyAsync_v3020                         864     60.83
+   cudaLaunchKernel_v7000                       3799     10.88
+   cudaFree_v3020                                 13      3.82
+   cudaStreamGetCaptureInfo_v2_v11030           4320      0.88
+   cudaStreamSynchronize_v3020                   864      0.56
+   cudaEventRecord_v3020                         865      0.49
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_viz_38433/gpu_nostreams_nopf_s10_1M.sqlite
+window 199.27 ms | kernels 3800 | summed 175.40 ms | busy 175.40 ms | overlap 0.000 ms (0.00% of kernel time) | idle 12.0%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     346     83.36     240.9
+   axpy_kernel_val                              1036     44.53      43.0
+   dot_kernel                                    864     24.64      28.5
+   copy_kernel                                   690     20.04      29.0
+   reduce_1Block_kernel                          864      2.83       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   695     99.16
+   cudaMemcpyAsync_v3020                         864     60.52
+   cudaLaunchKernel_v7000                       3799     10.71
+   cudaFree_v3020                                 13      3.46
+   cudaStreamGetCaptureInfo_v2_v11030           4320      0.85
+   cudaStreamSynchronize_v3020                   864      0.51
+   cudaEventRecord_v3020                         865      0.46
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_viz_38433/gpu_nostreams_s10_16M.sqlite
+window 4359.98 ms | kernels 7166 | summed 4314.25 ms | busy 4314.25 ms | overlap 0.000 ms (0.00% of kernel time) | idle 1.0%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     652   1834.26    2813.3
+   axpy_kernel_val                              1954   1315.46     673.2
+   copy_kernel                                  1302    587.05     450.9
+   dot_kernel                                   1629    572.29     351.3
+   reduce_1Block_kernel                         1629      5.19       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                  1307   2929.29
+   cudaMemcpyAsync_v3020                        1629   1392.06
+   cudaFree_v3020                                 13     47.87
+   cudaLaunchKernel_v7000                       7165     21.23
+   cudaStreamGetCaptureInfo_v2_v11030           8145      1.66
+   cudaStreamSynchronize_v3020                  1629      1.09
+   cudaEventRecord_v3020                        1630      1.02
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_viz_38433/gpu_nostreams_s10_1M.sqlite
+window 178.38 ms | kernels 3800 | summed 153.88 ms | busy 153.88 ms | overlap 0.000 ms (0.00% of kernel time) | idle 13.7%
+streams used: [7]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     346     61.60     178.0
+   axpy_kernel_val                              1036     44.52      43.0
+   dot_kernel                                    864     24.80      28.7
+   copy_kernel                                   690     20.08      29.1
+   reduce_1Block_kernel                          864      2.87       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   695     99.13
+   cudaMemcpyAsync_v3020                         864     60.91
+   cudaLaunchKernel_v7000                       3799     11.01
+   cudaFree_v3020                                 13      3.93
+   cudaStreamGetCaptureInfo_v2_v11030           4320      0.84
+   cudaStreamSynchronize_v3020                   864      0.51
+   cudaEventRecord_v3020                         865      0.49
+   cudaEventDestroy_v3020                         20      0.01
+
+=== results/raw/nsys_viz_38433/gpu_streams_fix_s10_1M.sqlite
+window 176.37 ms | kernels 3800 | summed 155.29 ms | busy 152.48 ms | overlap 2.815 ms (1.81% of kernel time) | idle 13.5%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     346     61.60     178.0
+   axpy_kernel_val                              1036     45.22      43.7
+   dot_kernel                                    864     24.89      28.8
+   copy_kernel                                   690     20.71      30.0
+   reduce_1Block_kernel                          864      2.87       3.3
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       344    1.606
+                  axpy_kernel_val@s15 || copy_kernel@s18                       173    0.672
+                  axpy_kernel_val@s17 || dot_kernel@s16                        173    0.537
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   350     95.94
+   cudaMemcpyAsync_v3020                         864     41.68
+   cudaStreamSynchronize_v3020                  1728     20.27
+   cudaLaunchKernel_v7000                       3799     10.49
+   cudaFree_v3020                                 13      3.43
+   cudaEventRecord_v3020                        1211      0.89
+   cudaStreamGetCaptureInfo_v2_v11030           4320      0.87
+   cudaEventQuery_v3020                          518      0.27
+
+=== results/raw/nsys_viz_38433/gpu_streams_s10_16M.sqlite
+window 4357.92 ms | kernels 7166 | summed 4323.08 ms | busy 4311.42 ms | overlap 11.659 ms (0.27% of kernel time) | idle 1.1%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     652   1834.93    2814.3
+   axpy_kernel_val                              1954   1319.82     675.4
+   copy_kernel                                  1302    590.61     453.6
+   dot_kernel                                   1629    572.49     351.4
+   reduce_1Block_kernel                         1629      5.23       3.2
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       650    7.464
+                  axpy_kernel_val@s15 || copy_kernel@s18                       326    2.969
+                  axpy_kernel_val@s17 || dot_kernel@s16                        326    1.226
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   656   2922.76
+   cudaMemcpyAsync_v3020                        1629    808.45
+   cudaStreamSynchronize_v3020                  3258    586.89
+   cudaFree_v3020                                 13     47.49
+   cudaLaunchKernel_v7000                       7165     21.09
+   cudaEventRecord_v3020                        2282      1.80
+   cudaStreamGetCaptureInfo_v2_v11030           8145      1.69
+   cudaEventQuery_v3020                          977      0.55
+
+=== results/raw/nsys_viz_38433/gpu_streams_s10_1M.sqlite
+window 178.88 ms | kernels 3800 | summed 155.69 ms | busy 152.90 ms | overlap 2.787 ms (1.79% of kernel time) | idle 14.5%
+streams used: [14, 15, 16, 17, 18]
+kernels by name (count, total ms, mean us):
+   mat_vec_hepta_cuda_kernel                     346     61.73     178.4
+   axpy_kernel_val                              1036     45.27      43.7
+   dot_kernel                                    864     25.04      29.0
+   copy_kernel                                   690     20.71      30.0
+   reduce_1Block_kernel                          864      2.94       3.4
+top cross-stream overlapping pairs (count, overlap ms):
+                  axpy_kernel_val@s15 || copy_kernel@s17                       344    1.605
+                  axpy_kernel_val@s15 || copy_kernel@s18                       173    0.642
+                  axpy_kernel_val@s17 || dot_kernel@s16                        173    0.539
+CUDA runtime API in window (count, total ms):
+   cudaDeviceSynchronize_v3020                   350     95.69
+   cudaMemcpyAsync_v3020                         864     41.69
+   cudaStreamSynchronize_v3020                  1728     20.18
+   cudaLaunchKernel_v7000                       3799     11.93
+   cudaFree_v3020                                 13      3.81
+   cudaEventRecord_v3020                        1211      1.04
+   cudaStreamGetCaptureInfo_v2_v11030           4320      0.97
+   cudaEventQuery_v3020                          518      0.33
+
+total 43844
+drwxr-xr-x  2 slurm_g202215160 grp_ayazkhan     4096 أكتوبر 30 15:46 .
+drwxr-xr-x 10 slurm_g202215160 grp_ayazkhan     4096 أكتوبر 30 15:45 ..
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan   790823 أكتوبر 30 15:46 async_3streams_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2445312 أكتوبر 30 15:46 async_3streams_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan   746573 أكتوبر 30 15:46 gpu_nostreams_fix_s10_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2412544 أكتوبر 30 15:46 gpu_nostreams_fix_s10_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan   814490 أكتوبر 30 15:46 gpu_nostreams_nopf_s10_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2637824 أكتوبر 30 15:46 gpu_nostreams_nopf_s10_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  1546378 أكتوبر 30 15:46 gpu_nostreams_s10_16M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 10719232 أكتوبر 30 15:46 gpu_nostreams_s10_16M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan   750885 أكتوبر 30 15:45 gpu_nostreams_s10_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2502656 أكتوبر 30 15:45 gpu_nostreams_s10_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan   813457 أكتوبر 30 15:46 gpu_streams_fix_s10_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2535424 أكتوبر 30 15:46 gpu_streams_fix_s10_1M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan  1665429 أكتوبر 30 15:46 gpu_streams_s10_16M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan 10821632 أكتوبر 30 15:46 gpu_streams_s10_16M.sqlite
+-rw-rw-r--  1 slurm_g202215160 grp_ayazkhan   822813 أكتوبر 30 15:45 gpu_streams_s10_1M.nsys-rep
+-rw-r--r--  1 slurm_g202215160 grp_ayazkhan  2633728 أكتوبر 30 15:45 gpu_streams_s10_1M.sqlite
+### DONE
+2026-10-30T15:46:34+03:00

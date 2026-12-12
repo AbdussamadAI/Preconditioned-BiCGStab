@@ -1,0 +1,39 @@
+### ENV
+jrcai16
+2026-10-21T15:46:08+03:00
+name, memory.total [MiB], driver_version, clocks.max.sm [MHz]
+NVIDIA RTX A4500, 20470 MiB, 550.90.07, 2100 MHz
+NVIDIA RTX A4500, 20470 MiB, 550.90.07, 2100 MHz
+Build cuda_12.4.r12.4/compiler.33961263_0
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+CPU(s):                                  20
+Model name:                              Intel(R) Core(TM) i9-10900X CPU @ 3.70GHz
+### BUILD
+total 5040
+drwxr-xr-x 2 slurm_g202215160 grp_ayazkhan    4096 أكتوبر 21 15:46 .
+drwxr-xr-x 7 slurm_g202215160 grp_ayazkhan    4096 أكتوبر 21 15:46 ..
+-rwxr-xr-x 1 slurm_g202215160 grp_ayazkhan 1018968 أكتوبر 21 15:46 gpu_nostreams
+-rwxr-xr-x 1 slurm_g202215160 grp_ayazkhan 1018968 أكتوبر 21 15:46 gpu_nostreams_seq
+-rwxr-xr-x 1 slurm_g202215160 grp_ayazkhan 1018968 أكتوبر 21 15:46 gpu_streams
+-rwxr-xr-x 1 slurm_g202215160 grp_ayazkhan 1018968 أكتوبر 21 15:46 gpu_streams_seq
+-rwxr-xr-x 1 slurm_g202215160 grp_ayazkhan   25872 أكتوبر 21 15:46 omp
+-rwxr-xr-x 1 slurm_g202215160 grp_ayazkhan 1018968 أكتوبر 21 15:46 upstream_gpu_streams
+### GPU  (fmt: iter,err,ms)
+upstream_gpu_streams,run1,146,862.492899,165.857285
+upstream_gpu_streams,run2,146,862.492899,175.378433
+upstream_gpu_streams,run3,146,862.492899,174.480377
+gpu_streams,run1,146,862.492899,172.676102
+gpu_streams,run2,146,862.492899,175.818756
+gpu_streams,run3,146,862.492899,173.903870
+gpu_nostreams,run1,146,862.492899,177.517960
+gpu_nostreams,run2,146,862.492899,179.999878
+gpu_nostreams,run3,146,862.492899,184.646332
+### GPU+SEQ  (fmt: N,cpu_iter,cpu_err,cpu_ms,gpu_iter,gpu_err,gpu_ms,check)
+gpu_nostreams_seq,1000000,146,862.492899,4120.452000,146,862.492899,176.262238,Correct!
+gpu_streams_seq,1000000,146,862.492899,4108.082000,146,862.492899,175.735809,Correct!
+### OMP  (fmt: N,threads,seq_iter,seq_err,seq_ms,omp_iter,omp_err,omp_ms,check)
+1000000,1,172, 774.110537,4857.595000,172, 774.110537,4712.292000,Correct!
+1000000,10,172, 774.110537,4872.024000,172, 774.110537,780.284000,Correct!
+1000000,16,172, 774.110537,4864.183000,172, 774.110537,775.030000,Correct!
+### DONE
+2026-10-21T15:46:53+03:00

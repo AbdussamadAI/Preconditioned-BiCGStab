@@ -1,0 +1,6 @@
+               total        used        free      shared  buff/cache   available
+Mem:             251           2           6           0         242         246
+Swap:              1           0           1
+index, name, memory.total [MiB]
+0, NVIDIA RTX A4500, 20470 MiB
+1, NVIDIA RTX A4500, 20470 MiB
